@@ -9,10 +9,17 @@ Built for myself first, then for everyone.
 
 ## What this is right now
 
-A runnable prototype of the full journey as 15 screens, plus the safety
-model (recovery, honest uncertainty). The sample trip is **Aobadai → City
-Library** and all times / fares / platforms are mock data — the data *shape*
-is real so a routing engine can fill it in later.
+A clickable prototype in the locked art direction (light, warm, character-guided),
+built as typed React components. Two trips:
+
+- **Aobadai → Shibuya (Hachiko)**: uses the first **verified station guide**
+  (`src/data/stations/shibuya.ts`, sourced from Tokyu's official floor plans).
+  Every in-station step shows how sure it is: *Official map*, *Guide site*,
+  or *Not checked yet*, which falls back to the official map plus an ask-staff card.
+- **Aobadai → City Library**: sample data for the transfer + bus flow. Stations
+  Michi hasn't mapped say so plainly instead of guessing.
+
+Times and fares are sample data. See `docs/shibuya-proof.md` for what's verified.
 
 ## Run it locally (Scenario 1)
 
@@ -26,11 +33,11 @@ npm run dev
 Open the URL Vite prints (http://localhost:5173). To test on your phone on
 the same Wi-Fi, use the Network URL it also prints.
 
-- The bar at the bottom (**Signal: Strong / Weak / Lost**) is a dev control.
-  It drives the confidence engine: tap through to the bus, press **"I'm on
-  the bus,"** and the get-off step changes with the signal —
-  - **Strong** → the confident command ("Press the stop button")
-  - **Weak** → check-together ("Your stop may be next — does the sign say 高津?")
+- The bar at the bottom (**Signal: Strong / Weak / Lost**) is a prototype control
+  (hide it with `VITE_SIMULATOR=0`). It drives the confidence engine, and the
+  get-off moment changes with it:
+  - **Strong** → the confident command ("降りる! Get off now")
+  - **Weak** → check-together ("Your stop may be next — does the display say 渋谷?")
   - **Lost** → counting stops by motion
 
 ## Build the app / APK (Scenario 2)
@@ -39,8 +46,8 @@ The UI is a web app wrapped by [Capacitor](https://capacitorjs.com) into a
 native Android/iOS app — one codebase, a real APK, and native background
 location + notifications (needed for get-off alerts with the screen off).
 
-**Via GitHub Actions (recommended, no local Android SDK):** push to `main`
-and `.github/workflows/android.yml` builds a debug APK and uploads it as a
+**Via GitHub Actions (recommended, no local Android SDK):** move
+`ci/android.yml` to `.github/workflows/android.yml`, push to `main`, and it builds a debug APK and uploads it as a
 downloadable artifact.
 
 **Locally (if you have Android Studio + SDK):**
@@ -56,21 +63,30 @@ npx cap open android      # build/run from Android Studio
 
 ```
 src/
-  main.tsx            app entry
-  App.tsx             hash router + confidence-driven get-off + dev bar
-  styles.css          Michi design tokens (indigo wayfinding system)
+  main.tsx                 app entry
+  App.tsx                  hash router → screen, screen transitions, signal simulator
+  styles.css               locked design tokens, Michi character, components
+  components/
+    ui.tsx                 Screen, Michi (poses), TopBar, SignPanel, Phrase, VerifyBadge
+    station.tsx            PlatformDiagram, RouteSteps, RoutePicker, unmapped-station fallback
+  screens/
+    Home.tsx · Plan.tsx    where to? → Google/Michi split
+    Legs.tsx               walk (Google Maps deep link) · station · train · bus
+    Other.tsx              station browser · arrived · help / staff / SOS
   lib/
-    journey.ts        typed trip model + sample journey (mock data)
-    confidence.ts     the confidence engine (high → command, low → verify, lost → count)
-    screens.ts        route → screen registry
-  screens/*.html      the 15 designed screens (verified visuals)
-capacitor.config.ts   native wrapper config
-.github/workflows/    APK build pipeline
+    journey.ts             typed trip model + sample trips
+    confidence.ts          confidence engine + React store (high → command, low → verify, lost → count)
+    router.ts              typed hash routes
+    googleMaps.ts          Maps URLs deep link (no API key)
+  data/stations/
+    types.ts               station guide model (verification + sources on every step)
+    shibuya.ts             the Shibuya proof
+    index.ts               registry of mapped / unmapped stations
+docs/shibuya-proof.md      what's verified, what isn't, field-check list
 ```
 
-The screens are currently imported as raw HTML to preserve the exact
-approved visuals. Refactor them into typed React components incrementally —
-the routing contract in `screens.ts` won't change.
+`npx vite build --mode preview-artifact` builds a static copy without the
+service worker, for sharing the prototype as a hosted page.
 
 ## The hard problems (open, by design — see also the product review)
 
@@ -94,5 +110,4 @@ These are tracked honestly because they decide whether Michi can be trusted:
 
 - Wire `confidence.ts` signals to real Capacitor Geolocation + DeviceMotion.
 - Replace mock `journey.ts` with a routing adapter.
-- Refactor screens into components; extract shared pieces (sign panel,
-  status row, confidence meter).
+- Field-check Shibuya (photos + sign wording), then the next hub stations.

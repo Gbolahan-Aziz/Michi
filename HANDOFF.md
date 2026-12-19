@@ -71,11 +71,17 @@ How we get accurate in-station guidance:
 - **Animated art-direction + Google-handoff prototype:** https://claude.ai/artifact/EXg4x63ETyLQT2kXFbKt2q
   (home → plan with Google/Michi split → Google Maps walk handoff → in-station
   maze turn-by-turn → get-off → arrive)
-- **This repo (`Documents/Michi`):** Vite+React+TS+Capacitor scaffold, PWA
-  (offline service worker), 15 screens ported as raw HTML (`src/screens/*.html`,
-  imported `?raw`, hash-routed in `App.tsx`), confidence engine, journey model,
-  APK CI workflow parked at `ci/android.yml`. Runs: `npm install && npm run dev`.
-  Build verified green.
+- **This repo (`Documents/Michi`):** Vite+React+TS+Capacitor, PWA. Prototype
+  rebuilt (2026-12-19) as typed React components in the locked art direction
+  (Framer Motion transitions, CSS Michi character with poses). Raw-HTML screens
+  removed. Shibuya guide wired in: `src/data/stations/shibuya.ts` drives the
+  in-station screen, the ride-car diagram, and the train leg's "ride car 6–7".
+  APK CI workflow parked at `ci/android.yml`. Build verified green.
+- **Hosted prototype (new):** https://claude.ai/artifact/WZfARXa8wUCb5L3ErzjRf4
+- **Shibuya proof:** `docs/shibuya-proof.md`. Official Tokyu floor plans
+  (2026-08-21) cover the DT platform → Hachiko / 109 / Toyoko routes. JR East and
+  Tokyo Metro sites refuse automated fetches: JR/Ginza/Scramble Square still
+  unverified. No sign photos yet. **Next: one on-site walk with a phone.**
 - **GitHub:** `Gbolahan-Aziz` connected with push access. **Not pushed yet.**
 
 ## Decisions made
@@ -90,8 +96,7 @@ How we get accurate in-station guidance:
 
 ## Next up (in order)
 
-1. **PROVE ONE STATION (current task): build a complete, verified in-station
-   guide for Shibuya** — the terminus of the user's Den-en-toshi line and the
+1. **PROVE ONE STATION (desk research done; field check next): Shibuya** — the terminus of the user's Den-en-toshi line and the
    canonical maze. Research the REAL layout (Den-en-toshi/Hanzomon platform
    floor B3–B5, gates, transfer to JR Yamanote, Hachiko exit, Scramble
    Square/Hikarie exits, official 構内図 from Tokyu / Tokyo Metro / JR East).
@@ -102,11 +107,20 @@ How we get accurate in-station guidance:
    split) → Google Maps deep-link handoff → geofence takeover → guide screens.
 3. Wire `confidence.ts` signals to real **Capacitor Geolocation + DeviceMotion**.
 4. Replace mock `journey.ts` with a **routing adapter**.
-5. Refactor screens from raw-HTML templates into React components; extract shared
-   pieces (sign panel, status row, confidence meter); add **Framer Motion**
-   transitions; plan the **Rive** character.
+5. ~~Refactor screens into React components, Framer Motion transitions~~ (done).
+   Still to do: plan the **Rive** character.
 6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
    desktop bridge blocked writing into `.github/`).
+
+## Notes from the prototype rebuild
+
+- The old animated artifact's Aobadai steps ("中央改札", "past the FamilyMart")
+  were invented. That broke the never-guess rule, so they're gone. Unmapped
+  stations now show "not mapped yet" + official map index + ask-staff.
+- Sample-trip claims that weren't verified were removed too (Aobadai "platform 2",
+  Mizonokuchi "same platform").
+- Fixed: SOS 110/119 linked back to the same screen (now `tel:`); pinch-zoom
+  was disabled (`maximum-scale=1`); dev bar hid bottom buttons.
 
 ## Dependencies / open items
 

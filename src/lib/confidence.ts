@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 // The confidence engine is the heart of Michi's safety model.
 //
 // Michi can rarely be 100% certain where you are (no GPS underground,
@@ -27,18 +29,6 @@ export function deriveConfidence(s: Signals): Confidence {
   return "low";
 }
 
-// Which screen a get-off moment should route to, given confidence.
-export function getOffRoute(c: Confidence): string {
-  switch (c) {
-    case "high":
-      return "#/arrive"; // confident command
-    case "low":
-      return "#/low-confidence"; // check together
-    case "lost":
-      return "#/signal-lost"; // counting stops
-  }
-}
-
 // Simple global mock state for the prototype. Replace with a real
 // signals provider wired to Capacitor Geolocation + DeviceMotion.
 const KEY = "michi.signals";
@@ -66,3 +56,34 @@ export function saveSignals(s: Signals): void {
     /* ignore */
   }
 }
+
+// --- React binding ---------------------------------------------------------
+// One shared store so the simulator and every screen agree on confidence.
+
+
+let current: Signals = loadSignals();
+const listeners = new Set<() => void>();
+
+export function setSignals(s: Signals): void {
+  current = s;
+  saveSignals(s);
+  listeners.forEach((l) => l());
+}
+
+export function useSignals(): { signals: Signals; confidence: Confidence } {
+  const signals = useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => current,
+  );
+  return { signals, confidence: deriveConfidence(signals) };
+}
+
+/** Simulator presets, one per confidence state. */
+export const presets: Record<Confidence, Signals> = {
+  high: { hasGps: true, hasNetwork: true, hasLiveFeed: true, motionConfirmed: true },
+  low: { hasGps: false, hasNetwork: true, hasLiveFeed: false, motionConfirmed: true },
+  lost: { hasGps: false, hasNetwork: false, hasLiveFeed: false, motionConfirmed: false },
+};

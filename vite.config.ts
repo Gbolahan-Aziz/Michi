@@ -4,10 +4,13 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // Michi runs as an installable PWA in the browser and is wrapped by
 // Capacitor into a native Android/iOS app for the store-free APK build.
-export default defineConfig({
+// `--mode preview-artifact` builds a plain static copy (no service worker) for
+// sharing the prototype as a hosted page, where service workers are blocked.
+export default defineConfig(({ mode }) => ({
   base: "./",
   plugins: [
     react(),
+    mode !== "preview-artifact" &&
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["icons/icon-192.png", "icons/icon-512.png"],
@@ -16,8 +19,8 @@ export default defineConfig({
         short_name: "Michi",
         description:
           "Door-to-door guidance for newcomers in Japan: which platform, which bus, when to get off.",
-        theme_color: "#2340C8",
-        background_color: "#F3F4F2",
+        theme_color: "#5B5BE6",
+        background_color: "#F3F1FB",
         display: "standalone",
         orientation: "portrait",
         start_url: "./",
@@ -37,8 +40,16 @@ export default defineConfig({
         // a core requirement (underground, lost connection).
         globPatterns: ["**/*.{js,css,html,png,svg,woff2}"],
         navigateFallback: "index.html",
+        // Fonts come from Google Fonts; cache them so the UI keeps its type offline.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
+            handler: "CacheFirst",
+            options: { cacheName: "google-fonts", expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 } },
+          },
+        ],
       },
     }),
   ],
   server: { host: true, port: 5173 },
-});
+}));
