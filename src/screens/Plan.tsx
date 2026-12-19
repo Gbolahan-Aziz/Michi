@@ -4,70 +4,73 @@ import { href } from "../lib/router";
 import { stationGuide, stationName } from "../data/stations";
 import { Screen, Title, TopBar, modeColor, modeEmoji } from "../components/ui";
 
-function describe(leg: Leg): { t: string; s: string } {
+function line(leg: Leg): { t: string; s?: string } {
   switch (leg.kind) {
     case "walk":
-      return { t: `Walk to ${leg.to.name}`, s: `${leg.minutes} min${leg.meters ? ` · ${leg.meters} m` : ""}` };
-    case "station": {
-      const n = stationName(leg.stationId);
-      const what = leg.purpose === "board" ? "to the platform" : leg.purpose === "exit" ? "to the exit" : "transfer";
-      return { t: `Inside ${n.en} Station`, s: `Gates → ${what}` };
-    }
+      return { t: `Walk ${leg.minutes} min`, s: leg.to.name };
+    case "station":
+      return { t: `${stationName(leg.stationId).en} Station` };
     case "train":
-      return { t: `${leg.line} · ${leg.service}`, s: `${leg.stops} stops · get off at ${leg.alight}` };
+      return { t: `${leg.service} → ${leg.alight}`, s: `${leg.stops} stops · ${leg.minutes} min` };
     case "bus":
-      return { t: `Bus ${leg.route}`, s: `${leg.stand} · ${leg.minutes} min` };
+      return { t: `Bus ${leg.route}`, s: `${leg.minutes} min` };
   }
 }
 
-function Badge({ leg }: { leg: Leg }) {
-  if (guideFor(leg) === "google") return <span className="chip google">Google Maps ↗</span>;
-  if (leg.kind === "station") {
-    return stationGuide(leg.stationId) ? <span className="chip ok">✓ Michi guide</span> : <span className="chip warn">Not mapped yet</span>;
-  }
-  return <span className="chip by-michi">Michi guides</span>;
+function Tag({ leg }: { leg: Leg }) {
+  if (guideFor(leg) === "google") return <span className="chip google">Maps ↗</span>;
+  if (leg.kind === "station") return stationGuide(leg.stationId) ? <span className="chip ok">✓ Guide</span> : <span className="chip warn">No map</span>;
+  return null;
 }
 
+/** Route at a glance: a coloured timeline, like a transit map. */
 export function Plan({ trip }: { trip: Trip }) {
   return (
     <Screen label={`Plan: ${trip.title}`}>
       <TopBar back="#/" stuck={false} />
-      <Title ja={`${trip.titleJa} まで`} en={`${trip.minutes} min · ${trip.fare} · Google Maps + Michi`} size={26} />
+      <Title sub={trip.title}>{trip.minutes} min</Title>
+      <div className="stat">
+        <div>
+          <b>{trip.fare}</b>
+          <span>fare</span>
+        </div>
+        <div>
+          <b>{trip.legs.filter((l) => l.kind === "train").length - 1 + trip.legs.filter((l) => l.kind === "bus").length}</b>
+          <span>changes</span>
+        </div>
+        <div>
+          <b>{trip.lastTrain}</b>
+          <span>last train</span>
+        </div>
+      </div>
 
-      <ol className="stack" style={{ margin: "6px 0 0", padding: 0 }}>
+      <ol className="timeline card" style={{ margin: "4px 0 0", padding: "16px 14px 4px" }}>
         {trip.legs.map((leg, i) => {
-          const d = describe(leg);
-          const g = guideFor(leg);
+          const c = leg.kind === "station" ? "var(--train)" : guideFor(leg) === "google" ? modeColor.gmap : modeColor[modeOf(leg)];
+          const d = line(leg);
           return (
-            <li key={i} className="leg" style={{ listStyle: "none" }}>
-              <div className="tile" style={{ background: g === "google" ? modeColor.gmap : modeColor[modeOf(leg)] }} aria-hidden="true">
-                {leg.kind === "station" ? "🚉" : modeEmoji[modeOf(leg)]}
+            <li key={i} className="tl" style={{ listStyle: "none" }}>
+              <div className="rail">
+                <div className="dot" style={{ background: c }} aria-hidden="true">
+                  {leg.kind === "station" ? "🚉" : modeEmoji[modeOf(leg)]}
+                </div>
+                {i < trip.legs.length - 1 && <div className="bar" style={{ background: c, opacity: 0.35 }} />}
               </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div className="t">{d.t}</div>
-                <div className="s">{d.s}</div>
+              <div className="body">
+                <div>
+                  <div className="t">{d.t}</div>
+                  {d.s && <div className="s">{d.s}</div>}
+                </div>
+                <Tag leg={leg} />
               </div>
-              <Badge leg={leg} />
             </li>
           );
         })}
       </ol>
-
-      <div className="card row" style={{ padding: "12px 14px" }}>
-        <span style={{ fontSize: 20 }} aria-hidden="true">
-          🧭
-        </span>
-        <div style={{ fontWeight: 700, fontSize: 13, lineHeight: 1.35 }}>
-          Google Maps walks you. <b>Michi</b> handles stations, trains and buses, and keeps tracking you the whole way.
-        </div>
-      </div>
-      <div style={{ textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--ink-soft)" }}>
-        Sample times and fares · last train {trip.lastTrain}
-      </div>
-
+      <div style={{ textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--ink-soft)" }}>Sample times</div>
       <div className="grow" />
       <a className="cta" href={href({ name: "go", trip: trip.id, leg: 0 })}>
-        はじめる · Start →
+        Start
       </a>
     </Screen>
   );

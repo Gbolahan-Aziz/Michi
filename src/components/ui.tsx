@@ -114,9 +114,9 @@ export function VerifyBadge({ v, field }: { v: Verification; field?: boolean }) 
   );
 }
 
-export function SignChip({ ja, en }: { ja: string; en: string }) {
+export function SignChip({ ja, en, big }: { ja: string; en: string; big?: boolean }) {
   return (
-    <span className="isign">
+    <span className={`isign${big ? " big" : ""}`}>
       <span className="j">{ja}</span>
       <span className="e">{en}</span>
     </span>
@@ -167,11 +167,12 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-export function Title({ ja, en, size }: { ja: ReactNode; en?: ReactNode; size?: number }) {
+/** One short headline (≤ 4 words). Optional sub-line, also short. */
+export function Title({ children, sub, size }: { children: ReactNode; sub?: ReactNode; size?: number }) {
   return (
     <h1 className="h1" style={size ? { fontSize: size } : undefined}>
-      <span lang="ja">{ja}</span>
-      {en && <span className="en">{en}</span>}
+      {children}
+      {sub && <span className="en">{sub}</span>}
     </h1>
   );
 }

@@ -23,7 +23,11 @@ export interface Sign {
 export interface GuideStep {
   id: string;
   floor: "B5" | "B4" | "B3" | "B2" | "B1" | "1F";
-  /** One short command, shown big. */
+  /** 2–4 words, shown big. The whole instruction at a glance. */
+  short: string;
+  /** Pictogram for the step. */
+  icon: "up" | "down" | "gate" | "exit" | "train" | "walk" | "jr";
+  /** Full sentence, shown only when the user taps for detail. */
   say: string;
   /** What to look for — the sign the user should match. */
   sign?: Sign;

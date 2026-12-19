@@ -111,6 +111,8 @@ export const shibuya: StationGuide = {
       steps: [
         {
           id: "get-off",
+          short: "Get off",
+          icon: "train",
           floor: "B3",
           say: "Get off here. Inbound trains stop at platform 2; both tracks share one island platform.",
           pose: "happy",
@@ -121,6 +123,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "escalator-up-hachiko",
+          short: "Escalator up",
+          icon: "up",
           floor: "B3",
           say: "Take the UP escalator near cars 6–7.",
           sign: { ja: "ハチ公改札へ", en: "To Hachiko Gate" },
@@ -133,6 +137,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "hachiko-gate",
+          short: "Tap out",
+          icon: "gate",
           floor: "B2",
           say: "Tap out at Hachiko Gate.",
           sign: { ja: "ハチ公改札", en: "Hachiko Gate" },
@@ -144,6 +150,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "to-exit-a8",
+          short: "Exit A8",
+          icon: "exit",
           floor: "B2",
           say: "Follow signs for Exit A8, then go up through B1 to the street.",
           sign: { ja: "出口A8 ハチ公方面", en: "Exit A8 — Hachiko" },
@@ -157,6 +165,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "street",
+          short: "Hachiko crossing",
+          icon: "walk",
           floor: "1F",
           say: "You're at Hachiko crossing.",
           pose: "happy",
@@ -179,6 +189,8 @@ export const shibuya: StationGuide = {
       steps: [
         {
           id: "jr-via-hachiko",
+          short: "Exit A8 to street",
+          icon: "exit",
           floor: "B3",
           say: "Go up toward Hachiko Gate (cars 6–7), tap out, then take Exit A8 to the street.",
           sign: { ja: "ハチ公改札へ", en: "To Hachiko Gate" },
@@ -189,6 +201,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "jr-gate",
+          short: "Into JR",
+          icon: "jr",
           floor: "1F",
           say: "Enter JR at the Hachiko side.",
           pose: "alert",
@@ -212,6 +226,8 @@ export const shibuya: StationGuide = {
       steps: [
         {
           id: "escalator-dogenzaka",
+          short: "Escalator up",
+          icon: "up",
           floor: "B3",
           say: "Ride car 10. Take the UP escalator at the very end of the platform.",
           sign: { ja: "道玄坂改札へ", en: "To Dogenzaka Gate" },
@@ -222,6 +238,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "dogenzaka-gate",
+          short: "Tap out · Exit A0",
+          icon: "gate",
           floor: "B2",
           say: "Tap out at Dogenzaka Gate, then follow Exit A0 / A2 for SHIBUYA109.",
           sign: { ja: "道玄坂改札", en: "Dogenzaka Gate" },
@@ -245,6 +263,8 @@ export const shibuya: StationGuide = {
       steps: [
         {
           id: "escalator-miyamasuzaka",
+          short: "Escalator up",
+          icon: "up",
           floor: "B3",
           say: "Head to the 押上 end (car 1). Take the UP escalator to the Miyamasuzaka gates.",
           sign: { ja: "宮益坂方面改札へ", en: "To Miyamasuzaka-side gates" },
@@ -254,6 +274,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "exit-b5",
+          short: "Exit B5",
+          icon: "exit",
           floor: "B2",
           say: "Tap out, then follow Exit B5 — 渋谷ヒカリエ / 銀座線.",
           sign: { ja: "出口B5 銀座線 渋谷ヒカリエ", en: "Exit B5 — Ginza Line / Hikarie" },
@@ -278,6 +300,8 @@ export const shibuya: StationGuide = {
       steps: [
         {
           id: "down-escalator",
+          short: "Escalator down",
+          icon: "down",
           floor: "B3",
           say: "Near cars 3–4, take the DOWN escalator (no gate needed).",
           sign: { ja: "東横線・副都心線のりかえ", en: "Transfer: Toyoko / Fukutoshin" },
@@ -287,6 +311,8 @@ export const shibuya: StationGuide = {
         },
         {
           id: "b4-passage",
+          short: "Down to B5",
+          icon: "down",
           floor: "B4",
           say: "Through the B4 passage, go down to B5.",
           pose: "calm",

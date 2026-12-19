@@ -112,6 +112,14 @@ How we get accurate in-station guidance:
 6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
    desktop bridge blocked writing into `.github/`).
 
+## UX rule (user feedback, 2026-12-19): less text
+
+Benchmark is **Japan Travel by NAVITIME**: convenient, scannable. Every guided
+screen = one action, a headline of ≤ 4 words, the sign to match, one big button.
+Detail hides behind a tap ("More ⓘ", "Ask staff"). Japanese appears only where
+the user must match it on a real sign. Station steps show one at a time with a
+pictogram (yellow = exit, like real 出口 signs).
+
 ## Notes from the prototype rebuild
 
 - The old animated artifact's Aobadai steps ("中央改札", "past the FamilyMart")
