@@ -1,0 +1,117 @@
+# Michi 道 — project handoff (for Claude Code)
+
+This file is the context bridge from the chat where Michi was designed into
+Claude Code, where the real build continues. Read it first, then `README.md`.
+
+> Quick start for the next session: "Read HANDOFF.md and README.md, then
+> continue with the first item under **Next up**."
+
+---
+
+## What Michi is (the thesis — don't lose this)
+
+Door-to-door wayfinding for **newcomers in Japan who can't read Japanese and
+get anxious in transit**. The wedge is NOT "a better map than Google."
+
+**Michi is a guide layer ON TOP of Google Maps.** Google Maps is a *tool Michi
+calls* for the thing it's great at (walking/driving navigation). Michi owns the
+parts Google can't do for a non-reader:
+
+- the **station maze** (turn-by-turn inside, with the real signs + photos)
+- **which train** (right line, right direction, express-vs-local, transfers)
+- **the get-off moment** (reassuring, reliable even underground)
+- **which bus** (stand, right bus, pay, press stop)
+- **recovery** (wrong train, missed stop, Suica fails, lost) + **SOS**
+- all **visual, minimal text, character-guided** — for people who can't read EN or JP
+
+**Hard rule — never guess.** Station directions must be real/verified data.
+Where we don't have it: show the official 構内図 + "ask staff" phrase and SAY
+so. A guessed turn in a maze is the one thing that breaks trust for good.
+
+How we get accurate in-station guidance:
+1. **Curated per-station data** (real signs, photos, floors, transfers), hub
+   stations first. Slow, hand-verified — this is the **moat**.
+2. **Camera + AI** (later release): point the phone, a vision model reads the
+   actual sign and guides. The scale layer; covers un-mapped stations.
+3. **Honest fallback**: official station map + ask-staff when we have neither.
+
+## Architecture
+
+- **App:** React + Vite + TypeScript, wrapped by **Capacitor** → Android APK
+  (iOS later). Runs as a PWA for local dev.
+- **Google Maps handoff model:**
+  - Walk/drive legs → **deep link** to Google Maps (`https://www.google.com/maps/dir/?api=1&...`).
+    **No API key needed.**
+  - Michi keeps **background GPS tracking** and a **geofence** to detect arrival
+    at the station/stop, then **takes over** for the guide legs. Background
+    location needs native → this is why the **Capacitor/APK path matters**.
+  - In-app live map (optional, later) = Google Maps JS API + GPS → **needs an
+    API key** on the user's Google Cloud billing.
+- **Confidence engine** (`src/lib/confidence.ts`): high → direct command, low →
+  verify-with-user, lost → count stops by motion. Handles underground / weak GPS.
+- **Journey model** (`src/lib/journey.ts`): typed; currently the sample
+  Aobadai→City Library trip as mock data. Replace with a routing adapter.
+
+## Art direction (locked)
+
+- **One consistent LIGHT mode**, warm & friendly. No more random dark screens.
+- **Palette:** ground `#F3F1FB`, ink `#211F45`, ink-soft `#6B6A8F`,
+  brand `#5B5BE6`, **walk `#12B5A3`**, **train `#6C5CE7`**, **bus `#FF7E5F`**,
+  joy `#FFC94D`, Google-handoff `#1A73E8`. Travel modes are ALWAYS color-coded.
+- **Type:** Baloo 2 (display), Nunito (UI), Noto Sans JP (Japanese). Big, rounded, minimal text.
+- **"Michi"** — a friendly guide character (rounded pin-blob with a face) who
+  reacts to state: calm / pointing / alert / happy. Shows, doesn't tell.
+  Production tool for the reactive character: **Rive** (state-machine
+  animation). Prototype uses CSS/SVG; app transitions should use Framer Motion.
+- **Motion:** purposeful (signals state changes), Reduce-Motion respected.
+
+## Current state
+
+- **Design canvas (15 screens):** https://claude.ai/artifact/35b95c74-1012-4d4a-aff0-e844eaf2798d
+- **Animated art-direction + Google-handoff prototype:** https://claude.ai/artifact/EXg4x63ETyLQT2kXFbKt2q
+  (home → plan with Google/Michi split → Google Maps walk handoff → in-station
+  maze turn-by-turn → get-off → arrive)
+- **This repo (`Documents/Michi`):** Vite+React+TS+Capacitor scaffold, PWA
+  (offline service worker), 15 screens ported as raw HTML (`src/screens/*.html`,
+  imported `?raw`, hash-routed in `App.tsx`), confidence engine, journey model,
+  APK CI workflow parked at `ci/android.yml`. Runs: `npm install && npm run dev`.
+  Build verified green.
+- **GitHub:** `Gbolahan-Aziz` connected with push access. **Not pushed yet.**
+
+## Decisions made
+
+- Name **Michi (道)**. Stack: React/Vite/TS + Capacitor. APK via **GitHub
+  Actions** (GitHub's Ubuntu runners have the Android SDK — no local SDK needed).
+- Local dev first → push to GitHub when good.
+- Art direction locked (above). Google Maps handoff model (deep link + geofence
+  takeover). In-station = real signs + photos + camera-AI fallback; never guess.
+- **AI-enabled later release:** connect the user's own AI tool, conversation
+  mode, + the camera sign-reader.
+
+## Next up (in order)
+
+1. **PROVE ONE STATION (current task): build a complete, verified in-station
+   guide for Shibuya** — the terminus of the user's Den-en-toshi line and the
+   canonical maze. Research the REAL layout (Den-en-toshi/Hanzomon platform
+   floor B3–B5, gates, transfer to JR Yamanote, Hachiko exit, Scramble
+   Square/Hikarie exits, official 構内図 from Tokyu / Tokyo Metro / JR East).
+   Turn it into honest turn-by-turn with real signs + photos + per-step
+   confidence; mark anything unverified as "confirm on site / ask staff." Goal:
+   prove per-station depth is achievable and worth it.
+2. **Build the app shell** in the art direction: the Plan screen (Google/Michi
+   split) → Google Maps deep-link handoff → geofence takeover → guide screens.
+3. Wire `confidence.ts` signals to real **Capacitor Geolocation + DeviceMotion**.
+4. Replace mock `journey.ts` with a **routing adapter**.
+5. Refactor screens from raw-HTML templates into React components; extract shared
+   pieces (sign panel, status row, confidence meter); add **Framer Motion**
+   transitions; plan the **Rive** character.
+6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
+   desktop bridge blocked writing into `.github/`).
+
+## Dependencies / open items
+
+- **Google Maps API key** (only for the in-app live map/Directions; the deep-link
+  handoff needs none) — user to create on Google Cloud.
+- **Per-station curated data** — the moat and the real cost; start with hubs.
+- **Underground positioning** — the core engineering risk; the confidence engine
+  is how the UX degrades gracefully.

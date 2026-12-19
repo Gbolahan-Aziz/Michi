@@ -1,0 +1,106 @@
+:root {
+  /* Michi design tokens */
+  --ground: #f3f4f2;
+  --ink: #15171c;
+  --ink-soft: #565c66;
+  --brand: #2340c8;
+  --brand-soft: #e8ebfb;
+  --sign-navy: #0e2a4d;
+  --go: #0a6e3d;
+  --go-bright: #19a866;
+  --go-soft: #e3f3e9;
+  --amber: #8a5200;
+  --amber-soft: #fbead6;
+  --red: #c8102e;
+  --red-soft: #fbe9e6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #d8dad5;
+}
+
+body {
+  font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+}
+
+.jp {
+  font-family: "Noto Sans JP", "Hanken Grotesk", sans-serif;
+  font-feature-settings: "palt" 1;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Phone frame: fills the screen on a real device, centered card on desktop */
+#root {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+.app-frame {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--ground);
+  position: relative;
+}
+
+/* Each ported screen fills the frame, leaving room for the dev Signal bar
+   so bottom buttons are never hidden. Drop the -46px for production. */
+.app-frame > .screen {
+  width: 100%;
+  min-height: calc(100dvh - 46px) !important;
+}
+
+/* Dev-only control to simulate signal confidence while testing */
+.dev-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(21, 23, 28, 0.92);
+  z-index: 9999;
+  font-size: 11px;
+}
+.dev-bar span {
+  color: #9aa0a8;
+  align-self: center;
+  margin-right: 2px;
+}
+.dev-bar button {
+  flex: 1;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #333;
+}
+.dev-bar button.active {
+  background: var(--brand);
+}
