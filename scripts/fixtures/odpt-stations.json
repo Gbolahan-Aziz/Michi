@@ -1,0 +1,222 @@
+[
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Shibuya",
+    "odpt:stationCode": "DT01",
+    "odpt:stationTitle": {
+      "ja": "Shibuya",
+      "en": "Shibuya"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.IkejiriOhashi",
+    "odpt:stationCode": "DT02",
+    "odpt:stationTitle": {
+      "ja": "IkejiriOhashi",
+      "en": "IkejiriOhashi"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.SangenJaya",
+    "odpt:stationCode": "DT03",
+    "odpt:stationTitle": {
+      "ja": "SangenJaya",
+      "en": "SangenJaya"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.KomazawaDaigaku",
+    "odpt:stationCode": "DT04",
+    "odpt:stationTitle": {
+      "ja": "KomazawaDaigaku",
+      "en": "KomazawaDaigaku"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.SakuraShinmachi",
+    "odpt:stationCode": "DT05",
+    "odpt:stationTitle": {
+      "ja": "SakuraShinmachi",
+      "en": "SakuraShinmachi"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Yoga",
+    "odpt:stationCode": "DT06",
+    "odpt:stationTitle": {
+      "ja": "Yoga",
+      "en": "Yoga"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.FutakoTamagawa",
+    "odpt:stationCode": "DT07",
+    "odpt:stationTitle": {
+      "ja": "FutakoTamagawa",
+      "en": "FutakoTamagawa"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.FutakoShinchi",
+    "odpt:stationCode": "DT08",
+    "odpt:stationTitle": {
+      "ja": "FutakoShinchi",
+      "en": "FutakoShinchi"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Takatsu",
+    "odpt:stationCode": "DT09",
+    "odpt:stationTitle": {
+      "ja": "Takatsu",
+      "en": "Takatsu"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Mizonokuchi",
+    "odpt:stationCode": "DT10",
+    "odpt:stationTitle": {
+      "ja": "Mizonokuchi",
+      "en": "Mizonokuchi"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Kajigaya",
+    "odpt:stationCode": "DT11",
+    "odpt:stationTitle": {
+      "ja": "Kajigaya",
+      "en": "Kajigaya"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Miyazakidai",
+    "odpt:stationCode": "DT12",
+    "odpt:stationTitle": {
+      "ja": "Miyazakidai",
+      "en": "Miyazakidai"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Miyamaedaira",
+    "odpt:stationCode": "DT13",
+    "odpt:stationTitle": {
+      "ja": "Miyamaedaira",
+      "en": "Miyamaedaira"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Saginuma",
+    "odpt:stationCode": "DT14",
+    "odpt:stationTitle": {
+      "ja": "Saginuma",
+      "en": "Saginuma"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.TamaPlaza",
+    "odpt:stationCode": "DT15",
+    "odpt:stationTitle": {
+      "ja": "TamaPlaza",
+      "en": "TamaPlaza"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Azamino",
+    "odpt:stationCode": "DT16",
+    "odpt:stationTitle": {
+      "ja": "Azamino",
+      "en": "Azamino"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Eda",
+    "odpt:stationCode": "DT17",
+    "odpt:stationTitle": {
+      "ja": "Eda",
+      "en": "Eda"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Ichigao",
+    "odpt:stationCode": "DT18",
+    "odpt:stationTitle": {
+      "ja": "Ichigao",
+      "en": "Ichigao"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Fujigaoka",
+    "odpt:stationCode": "DT19",
+    "odpt:stationTitle": {
+      "ja": "Fujigaoka",
+      "en": "Fujigaoka"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Aobadai",
+    "odpt:stationCode": "DT20",
+    "odpt:stationTitle": {
+      "ja": "Aobadai",
+      "en": "Aobadai"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Tana",
+    "odpt:stationCode": "DT21",
+    "odpt:stationTitle": {
+      "ja": "Tana",
+      "en": "Tana"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Nagatsuta",
+    "odpt:stationCode": "DT22",
+    "odpt:stationTitle": {
+      "ja": "Nagatsuta",
+      "en": "Nagatsuta"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Tsukushino",
+    "odpt:stationCode": "DT23",
+    "odpt:stationTitle": {
+      "ja": "Tsukushino",
+      "en": "Tsukushino"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Suzukakedai",
+    "odpt:stationCode": "DT24",
+    "odpt:stationTitle": {
+      "ja": "Suzukakedai",
+      "en": "Suzukakedai"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.MinamiMachida",
+    "odpt:stationCode": "DT25",
+    "odpt:stationTitle": {
+      "ja": "MinamiMachida",
+      "en": "MinamiMachida"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.Tsukimino",
+    "odpt:stationCode": "DT26",
+    "odpt:stationTitle": {
+      "ja": "Tsukimino",
+      "en": "Tsukimino"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:Tokyu.DenEnToshi.ChuoRinkan",
+    "odpt:stationCode": "DT27",
+    "odpt:stationTitle": {
+      "ja": "ChuoRinkan",
+      "en": "ChuoRinkan"
+    }
+  },
+  {
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Oshiage",
+    "odpt:stationCode": "Z14"
+  }
+]

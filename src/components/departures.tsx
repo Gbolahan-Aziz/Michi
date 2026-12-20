@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { Line, ServiceId } from "../lib/lines";
 import { Icon } from "./icons";
-import { best, hhmm, minsUntil, sampleDepartures, type Departure } from "../lib/departures";
+import { best, hhmm, minsUntil, type Board, type Departure } from "../lib/departures";
+import type { ServiceId } from "../lib/lines";
 
 export function useNow(everyMs = 15_000): Date {
   const [now, setNow] = useState(() => new Date());
@@ -26,9 +26,8 @@ export function ServiceBadge({ ja, en, color }: { ja: string; en: string; color:
  * One glance: type, time, minutes, stops here or skips. The fastest train that
  * stops at your station is marked; tap any stopping row to take it.
  */
-export function DeparturesBoard({ line, from, to, onPick }: { line: Line; from: string; to: string; onPick: (id: ServiceId) => void }) {
-  const now = useNow();
-  const deps = sampleDepartures(line, from, to, now);
+export function DeparturesBoard({ board, now, onPick }: { board: Board; now: Date; onPick: (id: ServiceId) => void }) {
+  const deps = board.deps;
   const pick = best(deps);
   return (
     <div className="board" role="list" aria-label="Next trains">
@@ -47,10 +46,17 @@ function Row({ d, now, isBest, onPick }: { d: Departure; now: Date; isBest: bool
       className={`dep${isBest ? " best" : ""}${d.stopsAtTo ? "" : " skip"}`}
       onClick={onPick}
       disabled={!d.stopsAtTo}
-      aria-label={`${d.service.en} at ${hhmm(d.departs)}, in ${m} minutes, ${d.stopsAtTo ? "stops at your station" : "does not stop at your station"}`}
+      aria-label={`${d.service.en}${d.dest ? ` for ${d.dest}` : ""} at ${hhmm(d.departs)}, in ${m} minutes, ${d.stopsAtTo ? "stops at your station" : "does not stop at your station"}`}
     >
       <ServiceBadge ja={d.service.ja} en={d.service.en} color={d.service.color} />
-      <span className="time">{hhmm(d.departs)}</span>
+      <span className="time">
+        {hhmm(d.departs)}
+        {d.dest && (
+          <small lang="ja" className="dest-ja">
+            {d.dest}
+          </small>
+        )}
+      </span>
       <span className="mins">{m === 0 ? "now" : `${m} min`}</span>
       <span className={`ok${d.stopsAtTo ? "" : " no"}`}>
         <Icon name={d.stopsAtTo ? "check" : "x"} size={18} stroke={3} />

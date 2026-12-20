@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Michi \u2014 door-to-door wayfinding for newcomers in Japan",
+  "description": "Michi — door-to-door wayfinding for newcomers in Japan",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "e2e": "playwright test --trace off",
-    "check": "tsc -b && npm run lint && npm test && npm run e2e"
+    "check": "tsc -b && npm run lint && npm test && npm run e2e",
+    "fetch:timetables": "node scripts/fetch-timetables.mjs",
+    "gen:holidays": "node scripts/gen-holidays.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
@@ -31,6 +33,7 @@
     "@capacitor/geolocation": "^6.0.1",
     "@capacitor/local-notifications": "^6.0.0",
     "@eslint/js": "^10.0.1",
+    "@holiday-jp/holiday_jp": "^2.5.2",
     "@playwright/test": "^1.63.0",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",

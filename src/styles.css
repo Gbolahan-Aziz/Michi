@@ -1539,3 +1539,14 @@ a {
 .app.large .pad {
   zoom: 1.18;
 }
+.dep .time {
+  display: flex;
+  flex-direction: column;
+}
+.dep .dest-ja {
+  font-family: var(--jp);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  color: #c9c7e6;
+  margin-top: 3px;
+}

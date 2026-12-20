@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { denEnToshi as dt } from "../lines";
 import { best, hhmm, minsUntil, sampleDepartures } from "../departures";
 
-const at = (h: number, m: number) => new Date(2026, 11, 20, h, m, 30);
+// Times are Tokyo time (UTC+9), whatever the machine's zone.
+const at = (h: number, m: number) => new Date(`2026-12-21T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:30+09:00`);
 
 describe("sampleDepartures()", () => {
   it("returns one of each service, sorted by departure, all in the future", () => {
@@ -34,6 +35,6 @@ describe("best()", () => {
 });
 
 describe("formatting", () => {
-  it("hhmm pads", () => expect(hhmm(new Date(2026, 0, 1, 7, 5))).toBe("07:05"));
+  it("hhmm pads and shows Tokyo time", () => expect(hhmm(new Date("2026-01-01T07:05:00+09:00"))).toBe("07:05"));
   it("minsUntil never negative", () => expect(minsUntil(at(8, 0), at(9, 0))).toBe(0));
 });

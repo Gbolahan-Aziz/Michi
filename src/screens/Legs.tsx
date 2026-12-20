@@ -5,7 +5,7 @@ import { useSignals } from "../lib/confidence";
 import { useNotify } from "../lib/alerts";
 import { useAutoAdvance } from "../lib/auto";
 import { lines, run, service, station, type Line, type ServiceId } from "../lib/lines";
-import { best, minsUntil, sampleDepartures } from "../lib/departures";
+import { best, departures, minsUntil } from "../lib/departures";
 import { stationGuide, stationName, unmappedStation } from "../data/stations";
 import { FocusStep, NotMapped, RoutePicker, StepDots } from "../components/station";
 import { DeparturesBoard, ServiceBadge, useNow } from "../components/departures";
@@ -155,7 +155,8 @@ function Board({ trip, index, leg }: { trip: Trip; index: number; leg: TrainLeg 
   const line = lines[leg.line];
   const to = station(line, leg.to);
   const now = useNow();
-  const pick = best(sampleDepartures(line, leg.from, leg.to, now));
+  const board = departures(line, leg.from, leg.to, now);
+  const pick = best(board.deps);
   useNotify(pick && `Fastest: ${pick.service.en}, in ${minsUntil(pick.departs, now)} minutes.`);
   return (
     <Screen mode="train" label="Next trains">
@@ -169,13 +170,11 @@ function Board({ trip, index, leg }: { trip: Trip; index: number; leg: TrainLeg 
       >
         Next trains
       </Title>
-      <DeparturesBoard
-        line={line}
-        from={leg.from}
-        to={leg.to}
-        onPick={(id) => navigate({ name: "go", trip: trip.id, leg: index, phase: `check:${id}` })}
-      />
-      <Hint>Tap the train you board · sample times</Hint>
+      <DeparturesBoard board={board} now={now} onPick={(id) => navigate({ name: "go", trip: trip.id, leg: index, phase: `check:${id}` })} />
+      <Hint>
+        Tap the train you board · {board.kind === "sample" ? "sample times" : "timetable"}
+        {board.last && ` · last ${board.last}`}
+      </Hint>
     </Screen>
   );
 }
