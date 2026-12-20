@@ -10,6 +10,7 @@ import type { IconName } from "../components/icons";
 // adapter (Google Routes / NAVITIME / ODPT) will fill in later.
 
 import { lines, run } from "./lines";
+import { tripToStation } from "./planner";
 
 export type Mode = "walk" | "train" | "bus";
 export type Guide = "google" | "michi";
@@ -72,8 +73,10 @@ export interface Trip {
   titleJa: string;
   icon: IconName;
   from: string;
-  fare: string;
-  lastTrain: string;
+  /** Unknown until fares are wired (ODPT fare data). */
+  fare?: string;
+  /** Fixed sample; planned trips derive it from the timetable. */
+  lastTrain?: string;
   /** Short tag for the home card. */
   tag: string;
   legs: Leg[];
@@ -181,5 +184,6 @@ export function tripMinutes(t: Trip): number {
 }
 
 export function tripById(id: string | undefined): Trip | undefined {
+  if (id?.startsWith("st-")) return tripToStation(id.slice(3));
   return trips.find((t) => t.id === id);
 }

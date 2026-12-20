@@ -1,13 +1,18 @@
+import { useState } from "react";
 import { tripMinutes, trips } from "../lib/journey";
+import { searchStations, tripToStation } from "../lib/planner";
 import { href } from "../lib/router";
 import { setSetting, useSettings } from "../lib/settings";
 import { say } from "../lib/alerts";
 import { mappedStations } from "../data/stations";
 import { Icon } from "../components/icons";
-import { Eyebrow, Michi, Screen, Title } from "../components/ui";
+import { Eyebrow, Michi, Screen, StationCode, Title } from "../components/ui";
+import { lines } from "../lib/lines";
 
 export function Home() {
   const { voice, largeText } = useSettings();
+  const [q, setQ] = useState("");
+  const results = searchStations(q);
   return (
     <Screen label="Home">
       <div className="topbar">
@@ -32,10 +37,31 @@ export function Home() {
 
       <label className="dest search">
         <Icon name="search" />
-        <input aria-label="Destination" placeholder="Place or station" />
+        <input aria-label="Destination" placeholder="Station" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
 
-      <div className="stack">
+      {q.trim() && (
+        <div className="stack" role="list" aria-label="Stations">
+          {results.map((s) => {
+            const t = tripToStation(s.id)!;
+            return (
+              <a key={s.id} role="listitem" className="dest" href={href({ name: "plan", trip: t.id })}>
+                <StationCode code={s.code} color={lines.dt.color} />
+                <div className="t">
+                  {s.en}{" "}
+                  <span lang="ja" className="ja-soft">
+                    {s.ja}
+                  </span>
+                </div>
+                <div className="eta">{tripMinutes(t)}m</div>
+              </a>
+            );
+          })}
+          {!results.length && <div className="hint">No station found. Den-en-toshi Line only for now.</div>}
+        </div>
+      )}
+
+      <div className="stack" hidden={!!q.trim()}>
         {trips.map((t) => (
           <a key={t.id} className="dest" href={href({ name: "plan", trip: t.id })}>
             <div className="tile" style={{ background: t.id === "shibuya" ? "var(--train-ink)" : "var(--bus-ink)" }} aria-hidden="true">

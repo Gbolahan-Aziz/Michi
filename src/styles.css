@@ -1550,3 +1550,15 @@ a {
   color: #c9c7e6;
   margin-top: 3px;
 }
+.ja-soft {
+  font-family: var(--jp);
+  font-weight: 700;
+  font-size: var(--t-s);
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+.dest .scode {
+  width: 44px;
+  height: 44px;
+  border-width: 4px;
+}

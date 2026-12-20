@@ -5,3 +5,4 @@ package-lock.json
 vite.config.js
 vite.config.d.ts
 *.tsbuildinfo
+dist-artifact

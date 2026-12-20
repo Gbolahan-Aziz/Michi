@@ -26,7 +26,7 @@ async function words(page: Page) {
   return text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 }
 
-for (const trip of ["shibuya", "library"]) {
+for (const trip of ["shibuya", "library", "st-sangenjaya", "st-takatsu"]) {
   test(`${trip}: door to door, every screen accessible and short`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -98,4 +98,12 @@ test("large text setting scales the screen", async ({ page }) => {
   const before = (await h())!.height;
   await page.getByRole("button", { name: "Large text" }).click();
   await expect.poll(async () => (await h())!.height).toBeGreaterThan(before * 1.1);
+});
+
+test("search finds a station and plans the trip", async ({ page }) => {
+  await page.goto("/#/");
+  await page.getByRole("textbox", { name: "Destination" }).fill("futako");
+  await page.getByRole("listitem").filter({ hasText: "Futako-tamagawa" }).click();
+  await expect(page).toHaveURL(/#\/plan\/st-futako-tamagawa$/);
+  await expect(page.getByText("Futako-tamagawa").first()).toBeVisible();
 });

@@ -112,6 +112,12 @@ How we get accurate in-station guidance:
 6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
    desktop bridge blocked writing into `.github/`).
 
+## Core build started (2026-12-20)
+
+- **Real train times:** timetable layer + ODPT import script (see `docs/timetable-data.md`). Tokyu rail data is Challenge-2026-only licensed; token from https://developer.odpt.org/challengesignup. Without data the board shows sample times and says so.
+- **Search:** Home search finds any Den-en-toshi station (English, Japanese, DT number) and plans the trip from Aobadai (`src/lib/planner.ts`): direct, or one change to a local when faster. Home is fixed to Aobadai until location is wired.
+- **Approach:** build forward, fix when needed. Next: load real times (token), fares + live status from ODPT, current location → nearest station.
+
 ## Quality, UI and UX pass (2026-12-20)
 
 - **Gate:** `npm run check` = types + ESLint + Prettier + unit tests (Vitest: line data, departures, router, journeys, station-data rules) + browser click-through of both trips (Playwright) with axe accessibility checks and a 45-word-per-screen limit. CI file ready at `ci/test.yml` (copy to `.github/workflows/` on push).

@@ -3,6 +3,7 @@ import { guideFor, modeOf, tripMinutes } from "../lib/journey";
 import { href } from "../lib/router";
 import { stationGuide, stationName } from "../data/stations";
 import { lines, station } from "../lib/lines";
+import { departures } from "../lib/departures";
 import { Hint, Screen, Title, TopBar, modeColor, modeIcon } from "../components/ui";
 import { Icon } from "../components/icons";
 
@@ -41,23 +42,32 @@ function Tag({ leg }: { leg: Leg }) {
 
 /** Route at a glance: a coloured timeline, like a transit map. */
 export function Plan({ trip }: { trip: Trip }) {
+  const changes = trip.legs.filter((l) => l.kind === "train").length - 1 + trip.legs.filter((l) => l.kind === "bus").length;
+  const firstTrain = trip.legs.find((l) => l.kind === "train");
+  const singleLine = trip.legs.every((l) => l.kind !== "bus");
+  const last =
+    trip.lastTrain ?? (firstTrain && singleLine ? departures(lines[firstTrain.line], firstTrain.from, firstTrain.to).last : undefined);
   return (
     <Screen label={`Plan: ${trip.title}`}>
       <TopBar back="#/" stuck={false} />
       <Title sub={trip.title}>{tripMinutes(trip)} min</Title>
       <div className="stat">
+        {trip.fare && (
+          <div>
+            <b>{trip.fare}</b>
+            <span>fare</span>
+          </div>
+        )}
         <div>
-          <b>{trip.fare}</b>
-          <span>fare</span>
+          <b>{changes}</b>
+          <span>{changes === 1 ? "change" : "changes"}</span>
         </div>
-        <div>
-          <b>{trip.legs.filter((l) => l.kind === "train").length - 1 + trip.legs.filter((l) => l.kind === "bus").length}</b>
-          <span>changes</span>
-        </div>
-        <div>
-          <b>{trip.lastTrain}</b>
-          <span>last train</span>
-        </div>
+        {last && (
+          <div>
+            <b>{last}</b>
+            <span>last train</span>
+          </div>
+        )}
       </div>
 
       <ol className="timeline card">

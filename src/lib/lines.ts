@@ -142,7 +142,8 @@ export interface Run {
 export function run(line: Line, sv: Service, from: string, to: string): Run {
   const path = between(line, from, to);
   const made = path.filter((s) => sv.stops.has(s.id));
-  // Sample model: 1.7 min per segment + 0.7 min per stop made.
-  const minutes = Math.round(path.length * 1.7 + made.length * 0.7);
+  // Sample model until the timetable is loaded: 1.5 min per segment + 1 min per
+  // stop made (Aobadai→Shibuya: express ≈36, local ≈48; real ≈33 and ≈45).
+  const minutes = Math.round(path.length * 1.5 + made.length * 1);
   return { service: sv, stopsAtTo: sv.stops.has(to), stops: made.length, nextStop: made[0] ?? path[path.length - 1], minutes };
 }
