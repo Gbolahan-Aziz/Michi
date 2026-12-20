@@ -76,7 +76,7 @@ How we get accurate in-station guidance:
   (Framer Motion transitions, CSS Michi character with poses). Raw-HTML screens
   removed. Shibuya guide wired in: `src/data/stations/shibuya.ts` drives the
   in-station screen, the ride-car diagram, and the train leg's "ride car 6–7".
-  APK CI workflow parked at `ci/android.yml`. Build verified green.
+  APK CI workflow at `.github/workflows/android.yml` (runs on push to master).
 - **Hosted prototype (new):** https://claude.ai/artifact/WZfARXa8wUCb5L3ErzjRf4
 - **Shibuya proof:** `docs/shibuya-proof.md`. Official Tokyu floor plans
   (2026-08-21) cover the DT platform → Hachiko / 109 / Toyoko routes. JR East and
@@ -109,8 +109,7 @@ How we get accurate in-station guidance:
 4. Replace mock `journey.ts` with a **routing adapter**.
 5. ~~Refactor screens into React components, Framer Motion transitions~~ (done).
    Still to do: plan the **Rive** character.
-6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
-   desktop bridge blocked writing into `.github/`).
+6. ~~Move the pipelines into `.github/workflows/`~~ (done 2026-12-20; repo: github.com/Gbolahan-Aziz/michi).
 
 ## Core build started (2026-12-20)
 
@@ -120,7 +119,7 @@ How we get accurate in-station guidance:
 
 ## Quality, UI and UX pass (2026-12-20)
 
-- **Gate:** `npm run check` = types + ESLint + Prettier + unit tests (Vitest: line data, departures, router, journeys, station-data rules) + browser click-through of both trips (Playwright) with axe accessibility checks and a 45-word-per-screen limit. CI file ready at `ci/test.yml` (copy to `.github/workflows/` on push).
+- **Gate:** `npm run check` = types + ESLint + Prettier + unit tests (Vitest: line data, departures, router, journeys, station-data rules) + browser click-through of both trips (Playwright) with axe accessibility checks and a 45-word-per-screen limit. CI: `.github/workflows/test.yml` runs it on every push.
 - **Accessibility:** all text meets WCAG AA. Bright mode colours stay for fills; text sits on `--walk-ink / --train-ink / --bus-ink`. Large-text toggle on Home (Aa). Every screen has a label; focus moves to each new screen.
 - **Station field check:** same steps for every station, `docs/station-checklist.md`.
 - **Icons:** one set (lucide) via `components/icons.tsx`; no emoji in the UI. Data refers to icons by name.

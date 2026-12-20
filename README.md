@@ -46,9 +46,9 @@ The UI is a web app wrapped by [Capacitor](https://capacitorjs.com) into a
 native Android/iOS app — one codebase, a real APK, and native background
 location + notifications (needed for get-off alerts with the screen off).
 
-**Via GitHub Actions (recommended, no local Android SDK):** move
-`ci/android.yml` to `.github/workflows/android.yml`, push to `main`, and it builds a debug APK and uploads it as a
-downloadable artifact.
+**Via GitHub Actions (recommended, no local Android SDK):** every push to `master` runs
+`.github/workflows/android.yml`, which builds a debug APK and uploads it as a downloadable artifact
+(Actions tab → latest run → `michi-debug-apk`).
 
 **Locally (if you have Android Studio + SDK):**
 

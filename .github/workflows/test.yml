@@ -1,6 +1,5 @@
 name: Test
 
-# Copy to .github/workflows/ when the repo goes to GitHub.
 # Runs the same gate as `npm run check`: types, lint, unit tests, and
 # browser click-throughs of every trip with accessibility checks.
 
