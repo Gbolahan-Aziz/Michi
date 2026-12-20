@@ -1,7 +1,8 @@
 import type { Leg, Trip } from "../lib/journey";
-import { guideFor, modeOf } from "../lib/journey";
+import { guideFor, modeOf, tripMinutes } from "../lib/journey";
 import { href } from "../lib/router";
 import { stationGuide, stationName } from "../data/stations";
+import { lines, station } from "../lib/lines";
 import { Screen, Title, TopBar, modeColor, modeEmoji } from "../components/ui";
 
 function line(leg: Leg): { t: string; s?: string } {
@@ -10,8 +11,10 @@ function line(leg: Leg): { t: string; s?: string } {
       return { t: `Walk ${leg.minutes} min`, s: leg.to.name };
     case "station":
       return { t: `${stationName(leg.stationId).en} Station` };
-    case "train":
-      return { t: `${leg.service} → ${leg.alight}`, s: `${leg.stops} stops · ${leg.minutes} min` };
+    case "train": {
+      const line = lines[leg.line];
+      return { t: `Train → ${station(line, leg.to).en}`, s: leg.changeFor ? "then change" : undefined };
+    }
     case "bus":
       return { t: `Bus ${leg.route}`, s: `${leg.minutes} min` };
   }
@@ -28,7 +31,7 @@ export function Plan({ trip }: { trip: Trip }) {
   return (
     <Screen label={`Plan: ${trip.title}`}>
       <TopBar back="#/" stuck={false} />
-      <Title sub={trip.title}>{trip.minutes} min</Title>
+      <Title sub={trip.title}>{tripMinutes(trip)} min</Title>
       <div className="stat">
         <div>
           <b>{trip.fare}</b>

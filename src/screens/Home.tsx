@@ -1,4 +1,4 @@
-import { trips } from "../lib/journey";
+import { tripMinutes, trips } from "../lib/journey";
 import { href } from "../lib/router";
 import { mappedStations } from "../data/stations";
 import { Eyebrow, Michi, Screen, Title } from "../components/ui";
@@ -28,7 +28,7 @@ export function Home() {
             <div className="t" style={{ flex: 1 }}>
               {t.title}
             </div>
-            <div className="eta">{t.minutes}m</div>
+            <div className="eta">{tripMinutes(t)}m</div>
           </a>
         ))}
         {mappedStations.map((s) => (

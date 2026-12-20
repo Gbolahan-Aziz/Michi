@@ -1,7 +1,7 @@
 import type { StationGuide } from "../data/stations";
 import type { Trip } from "../lib/journey";
 import { href, navigate } from "../lib/router";
-import { FocusStep, RideCars, RoutePicker, StepDots } from "../components/station";
+import { FocusStep, RoutePicker, StepDots } from "../components/station";
 import { Michi, Phrase, Screen, Title, TopBar } from "../components/ui";
 
 // --- Station browser: the same one-step-at-a-time guide, from the platform. ---
@@ -16,7 +16,6 @@ export function StationBrowse({ guide, routeId, at = 0 }: { guide: StationGuide;
       <TopBar back="#/" />
       <Title sub="From the Den-en-toshi platform">{guide.name.en}</Title>
       <RoutePicker guide={guide} value={route.id} onChange={(id) => go(id)} />
-      {i === 0 && route.boardCars && <RideCars guide={guide} cars={route.boardCars.cars} />}
       <StepDots n={route.steps.length} at={i} />
       <FocusStep key={`${route.id}:${i}`} step={route.steps[i]} route={route} mapUrl={guide.fallback.mapUrl} />
       <div className="grow" />

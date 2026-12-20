@@ -60,52 +60,6 @@ export function Pictogram({ kind, size = 84 }: { kind: Pict; size?: number }) {
 }
 
 // ---------------------------------------------------------------------------
-// Platform diagram: cars as you see them (中央林間 left, 押上 right, per the
-// official B3 map). Only the cars you want are coloured.
-
-export function PlatformDiagram({ guide, pick }: { guide: StationGuide; pick: number[] }) {
-  const { cars, features } = guide.platform;
-  const col = (car: number) => cars - car + 1;
-  const grid = { gridTemplateColumns: `repeat(${cars}, 1fr)` };
-  const hit = features.filter((f) => f.kind !== "lift" && f.nearCars.some((c) => pick.includes(c)));
-  return (
-    <figure className="platform" style={{ margin: 0 }} aria-label={`Ride car ${pick.join(" or ")}.`}>
-      <div className="cars" style={grid} aria-hidden="true">
-        {Array.from({ length: cars }, (_, i) => cars - i).map((car) => (
-          <div key={car} className={`car${pick.includes(car) ? " pick" : ""}`}>
-            {car}
-          </div>
-        ))}
-      </div>
-      <div className="feats" style={grid} aria-hidden="true">
-        {hit.map((f, i) => {
-          const cols = f.nearCars.map(col);
-          return (
-            <div key={i} className="feat pick" style={{ gridColumn: `${Math.min(...cols)} / ${Math.max(...cols) + 1}`, gridRow: 1 }}>
-              {f.kind === "up" ? "⬆" : "⬇"}
-            </div>
-          );
-        })}
-      </div>
-    </figure>
-  );
-}
-
-export function RideCars({ guide, cars }: { guide?: StationGuide; cars: number[] }) {
-  return (
-    <div className="card stack" style={{ gap: 8 }}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <div style={{ fontFamily: "var(--display)", fontWeight: 800, fontSize: 22 }}>Car {cars.join("–")}</div>
-        <span className="chip ok" title="From the official platform diagram">
-          ✓
-        </span>
-      </div>
-      {guide && <PlatformDiagram guide={guide} pick={cars} />}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
 // One step, big. Detail only on tap. Unchecked steps say so and offer staff.
 
 export function FocusStep({ step, route, mapUrl }: { step: GuideStep; route: Route; mapUrl: string }) {

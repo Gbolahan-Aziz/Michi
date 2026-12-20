@@ -120,6 +120,20 @@ Detail hides behind a tap ("More ⓘ", "Ask staff"). Japanese appears only where
 the user must match it on a real sign. Station steps show one at a time with a
 pictogram (yellow = exit, like real 出口 signs).
 
+## Product decisions (2026-12-20)
+
+- **Train schedule is the core convenience.** The train leg opens on a "Next
+  trains" board: the next Express / Semi-express / Local from where you are,
+  each with ✓ stops at your station / ✗ skips it, and the fastest one that stops
+  marked. Tap the one you board. (`src/lib/departures.ts`, `components/departures.tsx`)
+  Times are a SAMPLE pattern; swap in a real timetable feed (operator / ODPT).
+- **Stopping patterns** live in `src/lib/lines.ts`. Station order is from
+  Tokyu's official line page; per-service stops come from route-map sites
+  (marked `secondary`). Stop counts and the "next stop?" check are derived, never typed.
+- **No car-position advice.** Trains are packed; it's unrealistic. Removed from the
+  UI (the verified `boardCars` data stays in shibuya.ts, unused, e.g. for step-free later).
+- Even less text: headlines ≤ 3 words, ✓/✗ instead of sentences.
+
 ## Notes from the prototype rebuild
 
 - The old animated artifact's Aobadai steps ("中央改札", "past the FamilyMart")
