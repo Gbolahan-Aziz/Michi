@@ -1,0 +1,652 @@
+[
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Aobadai.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Aobadai",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:00",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:05",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:00",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Fujigaoka.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Fujigaoka",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:03",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:03",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Ichigao.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Ichigao",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:06",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:06",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Eda.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Eda",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:09",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:09",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Azamino.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Azamino",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:12",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:08",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:12",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.TamaPlaza.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.TamaPlaza",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:15",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:11",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:15",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Saginuma.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Saginuma",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:18",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:14",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:18",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Miyamaedaira.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Miyamaedaira",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:21",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:21",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Miyazakidai.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Miyazakidai",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:24",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:24",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Kajigaya.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Kajigaya",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:27",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:27",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Mizonokuchi.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Mizonokuchi",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:30",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:17",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:30",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Takatsu.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Takatsu",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:33",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:33",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.FutakoShinchi.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.FutakoShinchi",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:36",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:36",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.FutakoTamagawa.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.FutakoTamagawa",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:39",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:20",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:39",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Yoga.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Yoga",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:42",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:42",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.SakuraShinmachi.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.SakuraShinmachi",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:45",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:45",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.KomazawaDaigaku.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.KomazawaDaigaku",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:48",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:48",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.SangenJaya.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.SangenJaya",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:51",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "07:23",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Express",
+        "odpt:trainNumber": "A2",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:51",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.IkejiriOhashi.odpt.Calendar:Weekday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.IkejiriOhashi",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "07:54",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A1",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      },
+      {
+        "odpt:departureTime": "08:54",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Limited",
+        "odpt:trainNumber": "A4",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Aobadai.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Aobadai",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "23:50",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Fujigaoka.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Fujigaoka",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "23:53",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Ichigao.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Ichigao",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "23:56",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Eda.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Eda",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "23:59",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Azamino.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Azamino",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:02",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.TamaPlaza.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.TamaPlaza",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:05",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Saginuma.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Saginuma",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:08",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Miyamaedaira.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Miyamaedaira",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:11",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Miyazakidai.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Miyazakidai",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:14",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Kajigaya.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Kajigaya",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:17",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Mizonokuchi.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Mizonokuchi",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:20",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Takatsu.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Takatsu",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:23",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.FutakoShinchi.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.FutakoShinchi",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:26",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.FutakoTamagawa.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.FutakoTamagawa",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:29",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.Yoga.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.Yoga",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:32",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.SakuraShinmachi.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.SakuraShinmachi",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:35",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.KomazawaDaigaku.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.KomazawaDaigaku",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:38",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.SangenJaya.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.SangenJaya",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:41",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  },
+  {
+    "owl:sameAs": "odpt.StationTimetable:odpt.Station:Tokyu.DenEnToshi.IkejiriOhashi.odpt.Calendar:SaturdayHoliday",
+    "odpt:station": "odpt.Station:Tokyu.DenEnToshi.IkejiriOhashi",
+    "odpt:calendar": "odpt.Calendar:SaturdayHoliday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "00:44",
+        "odpt:trainType": "odpt.TrainType:Tokyu.Local",
+        "odpt:trainNumber": "A3",
+        "odpt:destinationStation": ["odpt.Station:Tokyu.DenEnToshi.Shibuya"]
+      }
+    ]
+  }
+]

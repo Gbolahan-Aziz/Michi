@@ -1,21 +1,24 @@
-// Builds src/data/timetables/dt.json from the Public Transportation Open Data
-// Center (ODPT) feed for the Tokyu Den-en-toshi line.
+// Builds src/data/timetables/dt.json from Tokyu's station timetables on the
+// Public Transportation Open Data Center (ODPT).
 //
-//   ODPT_KEY=<your consumer key> npm run fetch:timetables
-//   npm run fetch:timetables -- --stations stations.json --trains trains.json   (offline, from downloaded files)
+//   ODPT_KEY=<challenge token> npm run fetch:timetables
+//   npm run fetch:timetables -- --stations stations.json --timetables station-timetables.json   (offline files)
 //
-// Get a free key at https://developer.odpt.org/ (registration required).
-// What it does:
-//   1. odpt:Station   -> map ODPT station ids to our order via station code (DT01…DT27)
-//   2. odpt:TrainTimetable -> one row per train: type, direction, destination, time at each station
-//   3. checks every train's stops against the stopping patterns in src/lib/lines.ts and reports differences
+// LICENSE: as of 2026-12-20 Tokyu's rail data on ODPT is only offered under the
+// "Public Transport Open Data Challenge Limited License" (Challenge 2026 only),
+// through api-challenge.odpt.org with a Challenge token. Fine for testing and a
+// contest entry; NOT a basis for a public release. See docs/timetable-data.md.
 //
-// ODPT field names follow the ODPT API v4 spec. The script stops loudly if the
-// data doesn't look as expected rather than writing something half-right.
+// Tokyu publishes station timetables (not per-train timetables), so this script:
+//   1. odpt:Station           -> our station order, matched by code (DT01…DT27)
+//   2. odpt:StationTimetable  -> joins each train's departures across all
+//      stations (by calendar + train number) into one row per train
+//   3. checks every train's stops against src/lib/lines.ts and reports differences
+// It stops loudly if the data doesn't look as expected.
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const API = "https://api.odpt.org/api/v4";
+const API = "https://api-challenge.odpt.org/api/v4";
 const OPERATOR = "odpt.Operator:Tokyu";
 const RAILWAY = "odpt.Railway:Tokyu.DenEnToshi";
 const OUT = new URL("../src/data/timetables/dt.json", import.meta.url);
@@ -35,7 +38,7 @@ function arg(name) {
 
 async function get(kind, params) {
   const key = process.env.ODPT_KEY;
-  if (!key) throw new Error("Set ODPT_KEY (free key from https://developer.odpt.org/), or pass --stations and --trains files.");
+  if (!key) throw new Error("Set ODPT_KEY (ODPT Challenge token), or pass --stations and --timetables files.");
   const q = new URLSearchParams({ ...params, "acl:consumerKey": key });
   const res = await fetch(`${API}/${kind}?${q}`);
   if (!res.ok) throw new Error(`${kind}: HTTP ${res.status} ${await res.text().catch(() => "")}`.slice(0, 300));
@@ -50,7 +53,7 @@ const toMin = (hhmm) => {
 };
 
 const stations = await load(arg("stations"), "odpt:Station", { "odpt:operator": OPERATOR, "odpt:railway": RAILWAY });
-const trains = await load(arg("trains"), "odpt:TrainTimetable", { "odpt:operator": OPERATOR, "odpt:railway": RAILWAY });
+const tables = await load(arg("timetables"), "odpt:StationTimetable", { "odpt:operator": OPERATOR, "odpt:railway": RAILWAY });
 
 // 1. station id -> index, by station code
 const indexOf = new Map();
@@ -64,45 +67,59 @@ for (const s of stations) {
 }
 if (indexOf.size !== 27) throw new Error(`matched ${indexOf.size}/27 stations by code; check odpt:stationCode values`);
 
-// 2. trains
-const calendars = { weekday: [], holiday: [] };
+// 2. join station timetables into trains
 const unknown = { types: new Set(), calendars: new Set(), stations: new Set() };
-for (const t of trains) {
-  const cal = t["odpt:calendar"] ?? "";
+const byTrain = new Map(); // "calendar|trainNumber" -> { cal, number, type, destId, stops: [[index, minute]] }
+for (const tbl of tables) {
+  const i = indexOf.get(tbl["odpt:station"]);
+  if (i === undefined) {
+    unknown.stations.add(tbl["odpt:station"]);
+    continue;
+  }
+  const cal = tbl["odpt:calendar"] ?? "";
   const c = /Weekday/.test(cal) ? "weekday" : /Holiday|Saturday/.test(cal) ? "holiday" : null;
   if (!c) {
     unknown.calendars.add(cal);
     continue;
   }
-  const typeKey = (t["odpt:trainType"] ?? "").split(".").pop();
-  const type = TYPES[typeKey];
-  if (!type) {
-    unknown.types.add(t["odpt:trainType"]);
-    continue;
-  }
-  const times = Array(27).fill(null);
-  let prev = -1;
-  const order = [];
-  for (const o of t["odpt:trainTimetableObject"] ?? []) {
-    const st = o["odpt:departureStation"] ?? o["odpt:arrivalStation"];
-    const tm = o["odpt:departureTime"] ?? o["odpt:arrivalTime"];
-    const i = indexOf.get(st);
-    if (i === undefined) {
-      if (st) unknown.stations.add(st); // through-running beyond the line
+  for (const o of tbl["odpt:stationTimetableObject"] ?? []) {
+    const type = TYPES[(o["odpt:trainType"] ?? "").split(".").pop()];
+    if (!type) {
+      unknown.types.add(o["odpt:trainType"]);
       continue;
     }
+    const number = o["odpt:trainNumber"] ?? o["odpt:train"];
+    const tm = o["odpt:departureTime"] ?? o["odpt:arrivalTime"];
+    if (!number || !tm) continue;
+    const k = `${c}|${number}`;
+    if (!byTrain.has(k)) byTrain.set(k, { c, number, type, destId: (o["odpt:destinationStation"] ?? [])[0], stops: [] });
     let m = toMin(tm);
     if (m < 180) m += 1440; // after midnight belongs to the service day
-    if (m < prev) m += 1440;
-    prev = m;
-    times[i] = m;
-    order.push(i);
+    byTrain.get(k).stops.push([i, m]);
   }
-  if (order.length < 2) continue;
-  const dir = order[order.length - 1] < order[0] ? "up" : "down";
-  const destId = (t["odpt:destinationStation"] ?? [])[0];
-  const dest = nameOf.get(destId) ?? (destId ? destId.split(".").pop() : "");
-  calendars[c].push({ id: t["odpt:trainNumber"] ?? t["owl:sameAs"], type, dir, dest, times });
+}
+
+const calendars = { weekday: [], holiday: [] };
+let estimated = 0;
+for (const t of byTrain.values()) {
+  t.stops.sort((a, b) => a[1] - b[1]);
+  if (t.stops.length < 1) continue;
+  const times = Array(27).fill(null);
+  for (const [i, m] of t.stops) times[i] = m;
+  const first = t.stops[0][0];
+  const last = t.stops[t.stops.length - 1][0];
+  // Station timetables list departures only: add the arrival at an on-line terminus.
+  const destIdx = indexOf.get(t.destId);
+  let dir = last < first ? "up" : last > first ? "down" : destIdx !== undefined && destIdx < first ? "up" : "down";
+  if (destIdx !== undefined && times[destIdx] == null) {
+    const prev = t.stops[t.stops.length - 1][1];
+    times[destIdx] = prev + 2 * Math.abs(destIdx - last); // ~2 min per station; marked below
+    estimated++;
+    dir = destIdx < first ? "up" : "down";
+  }
+  if (times.filter((x) => x != null).length < 2) continue;
+  const dest = nameOf.get(t.destId) ?? (t.destId ? t.destId.split(".").pop() : "");
+  calendars[t.c].push({ id: t.number, type: t.type, dir, dest, times });
 }
 
 // 3. compare with our stopping patterns
@@ -134,9 +151,9 @@ const out = {
   line: "dt",
   stations: codes,
   source: {
-    name: "Public Transportation Open Data Center (ODPT), Tokyu Corporation",
-    url: "https://www.odpt.org/",
-    license: "ODPT Basic License (check the dataset's terms before release)",
+    name: "Tokyu Corporation station timetables via ODPT",
+    url: "https://ckan.odpt.org/dataset/tokyu__r_station_timetable",
+    license: "Public Transport Open Data Challenge Limited License (Challenge 2026 only) — not for public release",
     retrieved: new Date().toISOString().slice(0, 10),
   },
   calendars,
@@ -145,6 +162,7 @@ mkdirSync(new URL(".", OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(out) + "\n");
 
 console.log(`dt.json: ${calendars.weekday.length} weekday + ${calendars.holiday.length} holiday trains`);
+if (estimated) console.log(`Estimated ${estimated} terminus arrivals (station timetables list departures only).`);
 if (unknown.types.size) console.warn("Skipped unknown train types:", [...unknown.types]);
 if (unknown.calendars.size) console.warn("Skipped unknown calendars:", [...unknown.calendars]);
 if (unknown.stations.size) console.log(`Ignored ${unknown.stations.size} stations off the line (through-running).`);
