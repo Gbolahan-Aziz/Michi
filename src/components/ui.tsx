@@ -2,6 +2,15 @@ import type { ReactNode } from "react";
 import { motion, type MotionStyle } from "framer-motion";
 import type { Mode } from "../lib/journey";
 import type { Verification } from "../data/stations";
+import { Icon, type IconName } from "./icons";
+
+const modeInk: Record<Mode | "brand" | "gmap", string> = {
+  walk: "var(--walk-ink)",
+  train: "var(--train-ink)",
+  bus: "var(--bus-ink)",
+  brand: "var(--brand-ink)",
+  gmap: "var(--gmap-ink)",
+};
 
 export const modeColor: Record<Mode | "brand" | "gmap", string> = {
   walk: "var(--walk)",
@@ -11,7 +20,7 @@ export const modeColor: Record<Mode | "brand" | "gmap", string> = {
   gmap: "var(--gmap)",
 };
 
-export const modeEmoji: Record<Mode, string> = { walk: "🚶", train: "🚃", bus: "🚌" };
+export const modeIcon: Record<Mode, IconName> = { walk: "walk", train: "train", bus: "bus" };
 
 // ---------------------------------------------------------------------------
 // Screen: one page of the app. Sets the travel-mode color for everything inside
@@ -24,7 +33,7 @@ export function Screen({ mode = "brand", children, label }: { mode?: keyof typeo
       className="screen"
       tabIndex={-1}
       aria-label={label}
-      style={{ "--mode": modeColor[mode] } as MotionStyle}
+      style={{ "--mode": modeColor[mode], "--mode-ink": modeInk[mode] } as MotionStyle}
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
@@ -70,15 +79,22 @@ export function TopBar({ back, progress, stuck = true }: { back?: string; progre
     <div className="topbar">
       {back ? (
         <a className="iconbtn" href={back} aria-label="Back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
       ) : (
-        <span style={{ width: 42 }} />
+        <span className="spacer" />
       )}
       {progress && (
-        <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={progress.of} aria-valuenow={progress.at + 1} aria-label="Trip progress">
+        <div
+          className="progress"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={progress.of}
+          aria-valuenow={progress.at + 1}
+          aria-label="Trip progress"
+        >
           {Array.from({ length: progress.of }, (_, i) => (
             <i key={i} className={i < progress.at ? "done" : i === progress.at ? "now" : ""} />
           ))}
@@ -86,10 +102,10 @@ export function TopBar({ back, progress, stuck = true }: { back?: string; progre
       )}
       {stuck ? (
         <a className="stuck" href="#/help">
-          <span aria-hidden="true">🆘</span> I'm stuck
+          <Icon name="help" size={18} /> I'm stuck
         </a>
       ) : (
-        <span style={{ width: 42 }} />
+        <span className="spacer" />
       )}
     </div>
   );
@@ -99,17 +115,22 @@ export function TopBar({ back, progress, stuck = true }: { back?: string; progre
 // Verification badge — never guess, and never hide how sure we are.
 
 const verifyCopy: Record<Verification, { cls: string; text: string; title: string }> = {
-  official: { cls: "ok", text: "✓ Official map", title: "Read from the operator's official station map" },
+  official: { cls: "ok", text: "Official map", title: "Read from the operator's official station map" },
   secondary: { cls: "warn", text: "Guide site", title: "From a dated third-party guide; agrees with official maps where they overlap" },
   unverified: { cls: "warn", text: "Not checked yet", title: "Not confirmed. Ask staff to confirm." },
 };
 
 export function VerifyBadge({ v, field }: { v: Verification; field?: boolean }) {
-  if (field) return <span className="chip ok" title="Walked and photographed on site">✓ Checked on site</span>;
+  if (field)
+    return (
+      <span className="chip ok" title="Walked and photographed on site">
+        <Icon name="check" size={14} /> Checked on site
+      </span>
+    );
   const c = verifyCopy[v];
   return (
     <span className={`chip ${c.cls}`} title={c.title}>
-      {c.text}
+      {v === "official" && <Icon name="check" size={14} />} {c.text}
     </span>
   );
 }
@@ -123,15 +144,36 @@ export function SignChip({ ja, en, big }: { ja: string; en: string; big?: boolea
   );
 }
 
-/** Overhead sign to match: big number tile + the destination in a yellow box. */
-export function SignPanel({ num, numColor, ja, en }: { num?: string; numColor?: string; ja: string; en: string }) {
+/** Station number badge as on the platform signs: line letters over number, framed in the line colour. */
+export function StationCode({ code, color }: { code: string; color: string }) {
+  const m = /^([A-Z]+)(\d+)$/.exec(code);
+  return (
+    <span className="scode" style={{ borderColor: color }} role="img" aria-label={`Station ${code}`}>
+      <b>{m?.[1] ?? code}</b>
+      <span>{m?.[2] ?? ""}</span>
+    </span>
+  );
+}
+
+/** Overhead sign to match: number tile or station badge + the destination in a yellow box. */
+export function SignPanel({
+  num,
+  numColor,
+  code,
+  ja,
+  en,
+}: {
+  num?: string;
+  numColor?: string;
+  code?: { code: string; color: string };
+  ja: string;
+  en: string;
+}) {
   return (
     <div className="sign">
+      {code && <StationCode {...code} />}
       {num && (
-        <div
-          className="num"
-          style={{ background: numColor ?? "var(--train)", ...(num.length > 2 ? { width: "auto", padding: "0 10px", fontSize: 20 } : {}) }}
-        >
+        <div className={`num${num.length > 2 ? " wide" : ""}`} style={{ background: numColor ?? "var(--train-ink)" }}>
           {num}
         </div>
       )}
@@ -148,10 +190,8 @@ export function SignPanel({ num, numColor, ja, en }: { num?: string; numColor?: 
 export function Phrase({ ja, en, label = "Show this to staff" }: { ja: string; en: string; label?: string }) {
   return (
     <div className="phrase">
-      <div className="label" style={{ color: "#9fe6c4" }}>
-        {label}
-      </div>
-      <div className="ja" lang="ja" style={{ marginTop: 6 }}>
+      <div className="label">{label}</div>
+      <div className="ja" lang="ja">
         {ja}
       </div>
       <div className="en">“{en}”</div>
@@ -159,18 +199,29 @@ export function Phrase({ ja, en, label = "Show this to staff" }: { ja: string; e
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({ children, icon }: { children: ReactNode; icon?: IconName }) {
   return (
-    <div style={{ display: "flex", justifyContent: "center" }}>
-      <div className="eyebrow">{children}</div>
+    <div className="eyebrow">
+      {icon && <Icon name={icon} size={16} />}
+      {children}
     </div>
   );
 }
 
+/** Small grey line under a board or plan. */
+export function Hint({ children }: { children: ReactNode }) {
+  return <div className="hint">{children}</div>;
+}
+
+/** Button label that fills up while Auto (simulated sensors) counts down. */
+export function AutoBar({ on, ms }: { on: boolean; ms: number }) {
+  return on ? <span className="autobar" style={{ animationDuration: `${ms}ms` }} aria-hidden="true" /> : null;
+}
+
 /** One short headline (≤ 4 words). Optional sub-line, also short. */
-export function Title({ children, sub, size }: { children: ReactNode; sub?: ReactNode; size?: number }) {
+export function Title({ children, sub, huge }: { children: ReactNode; sub?: ReactNode; huge?: boolean }) {
   return (
-    <h1 className="h1" style={size ? { fontSize: size } : undefined}>
+    <h1 className={`h1${huge ? " huge" : ""}`}>
       {children}
       {sub && <span className="en">{sub}</span>}
     </h1>

@@ -88,13 +88,62 @@ export const shibuya: StationGuide = {
       "Car 10 = 中央林間 end = 道玄坂 side. Car 1 = 押上 end = 宮益坂 side. Same numbering on both tracks (official platform diagram).",
     cars: 10,
     features: [
-      { kind: "up", nearCars: [10], to: { ja: "道玄坂改札へ", en: "Dogenzaka Gate" }, short: "109", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "lift", nearCars: [9], to: { ja: "B2F 通路へ", en: "Lift to B2 gates" }, short: "Lift", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "up", nearCars: [7], to: { ja: "ハチ公改札へ", en: "Hachiko Gate" }, short: "Hachiko", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "up", nearCars: [6], to: { ja: "ハチ公改札へ", en: "Hachiko Gate" }, short: "Hachiko", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "down", nearCars: [3, 4], to: { ja: "東横線・副都心線のりかえ", en: "Toyoko / Fukutoshin" }, short: "Toyoko", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "lift", nearCars: [2], to: { ja: "B4F 通路へ", en: "Lift to B4 only" }, short: "Lift B4", verification: "official", sources: [S.b3, S.dtPlatform] },
-      { kind: "up", nearCars: [1], to: { ja: "宮益坂方面改札へ", en: "Miyamasuzaka gates" }, short: "Hikarie", verification: "official", sources: [S.b3, S.dtPlatform] },
+      {
+        kind: "up",
+        nearCars: [10],
+        to: { ja: "道玄坂改札へ", en: "Dogenzaka Gate" },
+        short: "109",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "lift",
+        nearCars: [9],
+        to: { ja: "B2F 通路へ", en: "Lift to B2 gates" },
+        short: "Lift",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "up",
+        nearCars: [7],
+        to: { ja: "ハチ公改札へ", en: "Hachiko Gate" },
+        short: "Hachiko",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "up",
+        nearCars: [6],
+        to: { ja: "ハチ公改札へ", en: "Hachiko Gate" },
+        short: "Hachiko",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "down",
+        nearCars: [3, 4],
+        to: { ja: "東横線・副都心線のりかえ", en: "Toyoko / Fukutoshin" },
+        short: "Toyoko",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "lift",
+        nearCars: [2],
+        to: { ja: "B4F 通路へ", en: "Lift to B4 only" },
+        short: "Lift B4",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
+      {
+        kind: "up",
+        nearCars: [1],
+        to: { ja: "宮益坂方面改札へ", en: "Miyamasuzaka gates" },
+        short: "Hikarie",
+        verification: "official",
+        sources: [S.b3, S.dtPlatform],
+      },
     ],
   },
 
@@ -103,7 +152,7 @@ export const shibuya: StationGuide = {
     {
       id: "dt-to-hachiko",
       label: "Hachiko exit",
-      emoji: "🐕",
+      icon: "dog",
       ask: { ja: "ハチ公口へ行きたいです。どう行けばいいですか？", en: "I want to go to the Hachiko exit. How do I get there?" },
       from: "Den-en-toshi train (arriving from Aobadai, inbound)",
       to: "Street level — Hachiko crossing (ハチ公前交差点)",
@@ -118,8 +167,7 @@ export const shibuya: StationGuide = {
           pose: "happy",
           verification: "official",
           sources: [S.b3, S.dtPlatform],
-          note:
-            "Many inbound trains continue onto the Hanzomon line. You MUST get off at Shibuya — the train doesn't terminate here.",
+          note: "Many inbound trains continue onto the Hanzomon line. You MUST get off at Shibuya — the train doesn't terminate here.",
         },
         {
           id: "escalator-up-hachiko",
@@ -160,8 +208,7 @@ export const shibuya: StationGuide = {
           sources: [S.b2, S.b1],
           photo: null,
           fieldVerified: null,
-          note:
-            "Official B1 map labels A8: ハチ公前交差点 / JR線 銀座線 西口バス. Exact walking line between the gate and the A8 stair is drawn on the map but NOT walked yet.",
+          note: "Official B1 map labels A8: ハチ公前交差点 / JR線 銀座線 西口バス. Exact walking line between the gate and the A8 stair is drawn on the map but NOT walked yet.",
         },
         {
           id: "street",
@@ -181,8 +228,11 @@ export const shibuya: StationGuide = {
     {
       id: "dt-to-jr",
       label: "JR Yamanote",
-      emoji: "🚆",
-      ask: { ja: "JR山手線に乗り換えたいです。どう行けばいいですか？", en: "I want to change to the JR Yamanote Line. How do I get there?" },
+      icon: "train",
+      ask: {
+        ja: "JR山手線に乗り換えたいです。どう行けばいいですか？",
+        en: "I want to change to the JR Yamanote Line. How do I get there?",
+      },
       from: "Den-en-toshi train (inbound)",
       to: "JR Yamanote line",
       boardCars: { cars: [6, 7], verification: "secondary", sources: [S.tsPlatform] },
@@ -208,8 +258,7 @@ export const shibuya: StationGuide = {
           pose: "alert",
           verification: "unverified",
           sources: [],
-          note:
-            "JR East's station map couldn't be fetched (the site refuses automated requests). JR gate names and the Yamanote platform layout changed during the 2023–24 renovation — confirm on site. Show the official map + ask-staff card.",
+          note: "JR East's station map couldn't be fetched (the site refuses automated requests). JR gate names and the Yamanote platform layout changed during the 2023–24 renovation — confirm on site. Show the official map + ask-staff card.",
         },
       ],
     },
@@ -218,7 +267,7 @@ export const shibuya: StationGuide = {
     {
       id: "dt-to-dogenzaka-109",
       label: "SHIBUYA109",
-      emoji: "🛍️",
+      icon: "shop",
       ask: { ja: "SHIBUYA109へ行きたいです。どの出口ですか？", en: "I want to go to SHIBUYA109. Which exit?" },
       from: "Den-en-toshi train (inbound)",
       to: "SHIBUYA109 / Bunkamura / Dogenzaka",
@@ -238,7 +287,7 @@ export const shibuya: StationGuide = {
         },
         {
           id: "dogenzaka-gate",
-          short: "Tap out · Exit A0",
+          short: "Tap out → A0",
           icon: "gate",
           floor: "B2",
           say: "Tap out at Dogenzaka Gate, then follow Exit A0 / A2 for SHIBUYA109.",
@@ -255,7 +304,7 @@ export const shibuya: StationGuide = {
     {
       id: "dt-to-hikarie",
       label: "Hikarie",
-      emoji: "🏙️",
+      icon: "city",
       ask: { ja: "渋谷ヒカリエへ行きたいです。どう行けばいいですか？", en: "I want to go to Shibuya Hikarie. How do I get there?" },
       from: "Den-en-toshi train (inbound)",
       to: "Shibuya Hikarie (and Ginza line direction)",
@@ -282,8 +331,7 @@ export const shibuya: StationGuide = {
           pose: "pointing",
           verification: "unverified",
           sources: [S.b2],
-          note:
-            "B5 is on the official B2 map next to 渋谷ヒカリエ1改札, but the walking line from 宮益坂中央改札 to B5 crosses B2→B3 levels and isn't one marked route. Walk it before giving a direct command.",
+          note: "B5 is on the official B2 map next to 渋谷ヒカリエ1改札, but the walking line from 宮益坂中央改札 to B5 crosses B2→B3 levels and isn't one marked route. Walk it before giving a direct command.",
         },
       ],
     },
@@ -292,7 +340,7 @@ export const shibuya: StationGuide = {
     {
       id: "dt-to-toyoko-fukutoshin",
       label: "Toyoko / Fukutoshin",
-      emoji: "🔁",
+      icon: "transfer",
       ask: { ja: "東横線・副都心線に乗り換えたいです。どこですか？", en: "I want to change to the Toyoko / Fukutoshin Line. Where is it?" },
       from: "Den-en-toshi train (inbound)",
       to: "Toyoko line / Fukutoshin line (B5)",
@@ -318,8 +366,7 @@ export const shibuya: StationGuide = {
           pose: "calm",
           verification: "official",
           sources: [S.b4b5],
-          note:
-            "Weekdays first train–~10:00 some B4/B5 escalators run one way only (official map ※). Toyoko to 横浜 = platforms 3–4; Fukutoshin to 池袋・和光市 = platforms 5–6 (ekizukan). Which escalator lands on which platform: field-check.",
+          note: "Weekdays first train–~10:00 some B4/B5 escalators run one way only (official map ※). Toyoko to 横浜 = platforms 3–4; Fukutoshin to 池袋・和光市 = platforms 5–6 (ekizukan). Which escalator lands on which platform: field-check.",
         },
       ],
     },

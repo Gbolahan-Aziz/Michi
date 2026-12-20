@@ -112,6 +112,19 @@ How we get accurate in-station guidance:
 6. When pushing: move `ci/android.yml` → `.github/workflows/android.yml` (the
    desktop bridge blocked writing into `.github/`).
 
+## Quality, UI and UX pass (2026-12-20)
+
+- **Gate:** `npm run check` = types + ESLint + Prettier + unit tests (Vitest: line data, departures, router, journeys, station-data rules) + browser click-through of both trips (Playwright) with axe accessibility checks and a 45-word-per-screen limit. CI file ready at `ci/test.yml` (copy to `.github/workflows/` on push).
+- **Accessibility:** all text meets WCAG AA. Bright mode colours stay for fills; text sits on `--walk-ink / --train-ink / --bus-ink`. Large-text toggle on Home (Aa). Every screen has a label; focus moves to each new screen.
+- **Station field check:** same steps for every station, `docs/station-checklist.md`.
+- **Icons:** one set (lucide) via `components/icons.tsx`; no emoji in the UI. Data refers to icons by name.
+- **Signs:** station number badges (DT01…DT27, line colour #00AA8E, from Tokyu's official badges), departure board styled like the platform LED board, yellow exit pictograms.
+- **Scale:** spacing `--s1…--s6`, type `--t-xs…--t-xxl`; inline styles moved to classes.
+- **Alerts:** `lib/alerts.ts` — vibration, chime, and Michi's voice (speechSynthesis; toggle on Home). Get-off and Press STOP are "urgent". Native build: Capacitor Haptics + LocalNotifications.
+- **Sensors (prototype):** simulator has **Auto** (walk and ride screens move on by themselves; button stays as backup) and **Lock** (get-off alert shown on a mock lock screen). Bus now: Your bus → Relax → Press STOP.
+- **Install from a link:** works once hosted on a normal site (PWA). The claude.ai preview can't install (sandbox blocks service workers).
+- **Next:** test with 2–3 people (one clumsy-with-phones), watch where they hesitate.
+
 ## UX rule (user feedback, 2026-12-19): less text
 
 Benchmark is **Japan Travel by NAVITIME**: convenient, scannable. Every guided

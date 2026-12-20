@@ -3,6 +3,8 @@ import type { Trip } from "../lib/journey";
 import { href, navigate } from "../lib/router";
 import { FocusStep, RoutePicker, StepDots } from "../components/station";
 import { Michi, Phrase, Screen, Title, TopBar } from "../components/ui";
+import { Icon, type IconName } from "../components/icons";
+import { useNotify } from "../lib/alerts";
 
 // --- Station browser: the same one-step-at-a-time guide, from the platform. ---
 
@@ -21,7 +23,7 @@ export function StationBrowse({ guide, routeId, at = 0 }: { guide: StationGuide;
       <div className="grow" />
       {last ? (
         <button className="cta ghost" onClick={() => go(route.id, 0)}>
-          ↺ From the start
+          <Icon name="restart" /> From the start
         </button>
       ) : (
         <button className="cta" onClick={() => go(route.id, i + 1)}>
@@ -36,6 +38,7 @@ export function StationBrowse({ guide, routeId, at = 0 }: { guide: StationGuide;
 
 export function Done({ trip }: { trip: Trip }) {
   const colors = ["var(--joy)", "var(--bus)", "var(--train)", "var(--walk)", "var(--brand)", "var(--gmap)"];
+  useNotify("You made it!", "nudge");
   return (
     <Screen mode="walk" label="You made it">
       <div className="confetti" aria-hidden="true">
@@ -43,9 +46,9 @@ export function Done({ trip }: { trip: Trip }) {
           <i key={i} style={{ left: 40 + i * 62, background: c, animationDelay: `${(i % 3) * 0.15}s` }} />
         ))}
       </div>
-      <div style={{ height: 60 }} />
+      <div className="space-xl" />
       <Michi pose="happy" />
-      <Title sub={trip.title} size={44}>
+      <Title sub={trip.title} huge>
         You made it!
       </Title>
       <div className="grow" />
@@ -67,14 +70,14 @@ export function Help({ topic }: { topic?: string }) {
         <TopBar back="#/help" stuck={false} />
         <Michi pose="calm" small />
         <Title sub="Here's the way back">No problem</Title>
-        <ol className="stack" style={{ margin: 0, padding: 0 }}>
+        <ol className="stack plain">
           {[
             ["1", "Get off next stop"],
             ["2", "Cross to the other side"],
             ["3", "Take the local back"],
           ].map(([n, t]) => (
-            <li key={n} className="leg" style={{ listStyle: "none" }}>
-              <div className="tile" style={{ background: "var(--train)" }}>
+            <li key={n} className="leg">
+              <div className="tile" style={{ background: "var(--train-ink)" }}>
                 {n}
               </div>
               <div className="t">{t}</div>
@@ -104,30 +107,30 @@ export function Help({ topic }: { topic?: string }) {
       <Screen mode="bus" label="Emergency">
         <TopBar back="#/help" stuck={false} />
         <Title>You're okay</Title>
-        <div className="row" style={{ gap: 10 }}>
-          <a className="cta" href="tel:110" style={{ background: "var(--sos)", flexDirection: "column", minHeight: 96 }}>
-            <span style={{ fontSize: 30 }}>110</span>
-            <span style={{ fontSize: 13 }}>Police</span>
+        <div className="row">
+          <a className="cta sos" href="tel:110">
+            <b>110</b>
+            <span>Police</span>
           </a>
-          <a className="cta" href="tel:119" style={{ background: "var(--sos)", flexDirection: "column", minHeight: 96 }}>
-            <span style={{ fontSize: 30 }}>119</span>
-            <span style={{ fontSize: 13 }}>Ambulance</span>
+          <a className="cta sos" href="tel:119">
+            <b>119</b>
+            <span>Ambulance</span>
           </a>
         </div>
         <Phrase ja="すみません、助けてください。" en="Excuse me, please help me." label="Show anyone" />
       </Screen>
     );
 
-  const items: [string, string, string][] = [
-    ["🚃", "Wrong train", href({ name: "help", topic: "wrong-train" })],
-    ["⏭️", "Missed my stop", href({ name: "help", topic: "wrong-train" })],
-    ["🙋", "Show staff", href({ name: "help", topic: "staff" })],
+  const items: [IconName, string, string][] = [
+    ["train", "Wrong train", href({ name: "help", topic: "wrong-train" })],
+    ["skip", "Missed my stop", href({ name: "help", topic: "wrong-train" })],
+    ["staff", "Show staff", href({ name: "help", topic: "staff" })],
   ];
   return (
     <Screen label="Help">
       <div className="topbar">
         <button className="iconbtn" onClick={back} aria-label="Back to my trip">
-          ✕
+          <Icon name="x" />
         </button>
       </div>
       <Michi pose="calm" small />
@@ -135,23 +138,19 @@ export function Help({ topic }: { topic?: string }) {
       <div className="stack">
         {items.map(([e, t, h]) => (
           <a key={t} className="dest" href={h}>
-            <span aria-hidden="true" style={{ fontSize: 24 }}>
-              {e}
+            <span className="lead">
+              <Icon name={e} size={24} />
             </span>
-            <div className="t" style={{ flex: 1 }}>
-              {t}
-            </div>
-            <span aria-hidden="true">›</span>
+            <div className="t">{t}</div>
+            <Icon name="next" />
           </a>
         ))}
-        <a className="dest" href={href({ name: "help", topic: "sos" })} style={{ background: "#fdeaea" }}>
-          <span aria-hidden="true" style={{ fontSize: 24 }}>
-            🆘
+        <a className="dest danger" href={href({ name: "help", topic: "sos" })}>
+          <span className="lead">
+            <Icon name="sos" size={24} />
           </span>
-          <div className="t" style={{ flex: 1, color: "var(--sos)" }}>
-            Emergency
-          </div>
-          <span aria-hidden="true">›</span>
+          <div className="t">Emergency</div>
+          <Icon name="next" />
         </a>
       </div>
     </Screen>

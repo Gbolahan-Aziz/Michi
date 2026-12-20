@@ -3,7 +3,8 @@ import { guideFor, modeOf, tripMinutes } from "../lib/journey";
 import { href } from "../lib/router";
 import { stationGuide, stationName } from "../data/stations";
 import { lines, station } from "../lib/lines";
-import { Screen, Title, TopBar, modeColor, modeEmoji } from "../components/ui";
+import { Hint, Screen, Title, TopBar, modeColor, modeIcon } from "../components/ui";
+import { Icon } from "../components/icons";
 
 function line(leg: Leg): { t: string; s?: string } {
   switch (leg.kind) {
@@ -13,7 +14,7 @@ function line(leg: Leg): { t: string; s?: string } {
       return { t: `${stationName(leg.stationId).en} Station` };
     case "train": {
       const line = lines[leg.line];
-      return { t: `Train → ${station(line, leg.to).en}`, s: leg.changeFor ? "then change" : undefined };
+      return { t: `Train · ${station(line, leg.to).en}`, s: leg.changeFor ? "then change" : undefined };
     }
     case "bus":
       return { t: `Bus ${leg.route}`, s: `${leg.minutes} min` };
@@ -21,8 +22,20 @@ function line(leg: Leg): { t: string; s?: string } {
 }
 
 function Tag({ leg }: { leg: Leg }) {
-  if (guideFor(leg) === "google") return <span className="chip google">Maps ↗</span>;
-  if (leg.kind === "station") return stationGuide(leg.stationId) ? <span className="chip ok">✓ Guide</span> : <span className="chip warn">No map</span>;
+  if (guideFor(leg) === "google")
+    return (
+      <span className="chip google">
+        Maps <Icon name="external" size={13} />
+      </span>
+    );
+  if (leg.kind === "station")
+    return stationGuide(leg.stationId) ? (
+      <span className="chip ok">
+        <Icon name="check" size={13} /> Guide
+      </span>
+    ) : (
+      <span className="chip warn">No map</span>
+    );
   return null;
 }
 
@@ -47,15 +60,15 @@ export function Plan({ trip }: { trip: Trip }) {
         </div>
       </div>
 
-      <ol className="timeline card" style={{ margin: "4px 0 0", padding: "16px 14px 4px" }}>
+      <ol className="timeline card">
         {trip.legs.map((leg, i) => {
           const c = leg.kind === "station" ? "var(--train)" : guideFor(leg) === "google" ? modeColor.gmap : modeColor[modeOf(leg)];
           const d = line(leg);
           return (
-            <li key={i} className="tl" style={{ listStyle: "none" }}>
+            <li key={i} className="tl">
               <div className="rail">
                 <div className="dot" style={{ background: c }} aria-hidden="true">
-                  {leg.kind === "station" ? "🚉" : modeEmoji[modeOf(leg)]}
+                  <Icon name={leg.kind === "station" ? "station" : modeIcon[modeOf(leg)]} size={16} />
                 </div>
                 {i < trip.legs.length - 1 && <div className="bar" style={{ background: c, opacity: 0.35 }} />}
               </div>
@@ -70,7 +83,7 @@ export function Plan({ trip }: { trip: Trip }) {
           );
         })}
       </ol>
-      <div style={{ textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--ink-soft)" }}>Sample times</div>
+      <Hint>Sample times</Hint>
       <div className="grow" />
       <a className="cta" href={href({ name: "go", trip: trip.id, leg: 0 })}>
         Start

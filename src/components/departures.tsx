@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Line, ServiceId } from "../lib/lines";
+import { Icon } from "./icons";
 import { best, hhmm, minsUntil, sampleDepartures, type Departure } from "../lib/departures";
 
 export function useNow(everyMs = 15_000): Date {
@@ -21,8 +22,9 @@ export function ServiceBadge({ ja, en, color }: { ja: string; en: string; color:
 }
 
 /**
- * Next train of each type. One glance: badge, time, minutes, ✓ stops / ✗ skips.
- * The fastest train that stops at your station is marked; tap any ✓ row to take it.
+ * Next train of each type, styled like the platform departure board.
+ * One glance: type, time, minutes, stops here or skips. The fastest train that
+ * stops at your station is marked; tap any stopping row to take it.
  */
 export function DeparturesBoard({ line, from, to, onPick }: { line: Line; from: string; to: string; onPick: (id: ServiceId) => void }) {
   const now = useNow();
@@ -50,7 +52,9 @@ function Row({ d, now, isBest, onPick }: { d: Departure; now: Date; isBest: bool
       <ServiceBadge ja={d.service.ja} en={d.service.en} color={d.service.color} />
       <span className="time">{hhmm(d.departs)}</span>
       <span className="mins">{m === 0 ? "now" : `${m} min`}</span>
-      <span className={`ok${d.stopsAtTo ? "" : " no"}`}>{d.stopsAtTo ? "✓" : "✗"}</span>
+      <span className={`ok${d.stopsAtTo ? "" : " no"}`}>
+        <Icon name={d.stopsAtTo ? "check" : "x"} size={18} stroke={3} />
+      </span>
       {isBest && <span className="fast">Fastest</span>}
     </button>
   );

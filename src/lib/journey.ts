@@ -1,3 +1,4 @@
+import type { IconName } from "../components/icons";
 // The journey model. A trip is a list of legs, and each leg says WHO guides it:
 //
 //   walk    -> Google Maps (deep link; Michi keeps tracking and takes over on arrival)
@@ -69,7 +70,7 @@ export interface Trip {
   id: string;
   title: string;
   titleJa: string;
-  emoji: string;
+  icon: IconName;
   from: string;
   fare: string;
   lastTrain: string;
@@ -95,7 +96,7 @@ export const trips: Trip[] = [
     id: "shibuya",
     title: "Shibuya · Hachiko",
     titleJa: "渋谷・ハチ公",
-    emoji: "🐕",
+    icon: "dog",
     from: "Aobadai",
     fare: "¥320",
     lastTrain: "00:10",
@@ -103,7 +104,7 @@ export const trips: Trip[] = [
     legs: [
       { kind: "walk", to: { name: "Aobadai Station", nameJa: "青葉台駅", query: "青葉台駅" }, minutes: 5, meters: 350 },
       { kind: "station", stationId: "aobadai", purpose: "board" },
-            {
+      {
         kind: "train",
         line: "dt",
         from: "aobadai",
@@ -120,7 +121,7 @@ export const trips: Trip[] = [
     id: "library",
     title: "City Library",
     titleJa: "市民図書館",
-    emoji: "📚",
+    icon: "book",
     from: "Aobadai",
     fare: "¥430",
     lastTrain: "23:58",
@@ -128,7 +129,7 @@ export const trips: Trip[] = [
     legs: [
       { kind: "walk", to: { name: "Aobadai Station", nameJa: "青葉台駅", query: "青葉台駅" }, minutes: 5, meters: 350 },
       { kind: "station", stationId: "aobadai", purpose: "board" },
-            {
+      {
         kind: "train",
         line: "dt",
         from: "aobadai",
@@ -137,7 +138,7 @@ export const trips: Trip[] = [
         toward: "Shibuya",
         changeFor: "takatsu",
       },
-            {
+      {
         kind: "train",
         line: "dt",
         from: "mizonokuchi",
@@ -169,7 +170,12 @@ export function tripMinutes(t: Trip): number {
     if (leg.kind === "walk" || leg.kind === "bus") return sum + leg.minutes;
     if (leg.kind === "station") return sum + 3;
     const line = lines[leg.line];
-    const fastest = Math.min(...line.services.map((sv) => run(line, sv, leg.from, leg.to)).filter((r) => r.stopsAtTo).map((r) => r.minutes));
+    const fastest = Math.min(
+      ...line.services
+        .map((sv) => run(line, sv, leg.from, leg.to))
+        .filter((r) => r.stopsAtTo)
+        .map((r) => r.minutes),
+    );
     return sum + fastest + 4; // + typical wait
   }, 0);
 }

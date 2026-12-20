@@ -19,8 +19,11 @@ export interface Line {
   id: string;
   ja: string;
   en: string;
-  /** In order from 渋谷 (index 0) outward. */
-  stations: { id: string; ja: string; en: string }[];
+  /** Line letters and colour as on the operator's station-number signs. */
+  code: string;
+  color: string;
+  /** In order from 渋谷 (index 0) outward. code = station number, e.g. DT01. */
+  stations: { id: string; ja: string; en: string; code: string }[];
   services: Service[];
   sources: { order: string; stops: string; stopsVerification: Verification };
 }
@@ -62,23 +65,39 @@ export const denEnToshi: Line = {
   id: "dt",
   ja: "田園都市線",
   en: "Den-en-toshi Line",
-  stations: DT_STATIONS.map(([id, ja, en]) => ({ id, ja, en })),
+  // Colour #00AA8E and numbers DT01–DT27 (in this order) read from Tokyu's
+  // official station-number badges, tokyu.co.jp/railway/station/, 2026-12-20.
+  code: "DT",
+  color: "#00AA8E",
+  stations: DT_STATIONS.map(([id, ja, en], i) => ({ id, ja, en, code: `DT${String(i + 1).padStart(2, "0")}` })),
   services: [
     {
       id: "express",
       ja: "急行",
       en: "Express",
-      color: "#E5484D",
-      stops: new Set(["shibuya", "sangenjaya", "futako-tamagawa", "mizonokuchi", "saginuma", "tama-plaza", "azamino", "aobadai", "nagatsuta", "minami-machida", "chuo-rinkan"]),
+      color: "#C42B36",
+      stops: new Set([
+        "shibuya",
+        "sangenjaya",
+        "futako-tamagawa",
+        "mizonokuchi",
+        "saginuma",
+        "tama-plaza",
+        "azamino",
+        "aobadai",
+        "nagatsuta",
+        "minami-machida",
+        "chuo-rinkan",
+      ]),
     },
     {
       id: "semi",
       ja: "準急",
       en: "Semi-exp",
-      color: "#E08A00",
+      color: "#9E5A00",
       stops: except("futako-shinchi", "takatsu", "kajigaya", "miyazakidai", "miyamaedaira", "eda", "ichigao", "fujigaoka", "tana"),
     },
-    { id: "local", ja: "各停", en: "Local", color: "#6B6A8F", stops: new Set(all) },
+    { id: "local", ja: "各停", en: "Local", color: "#5C5B80", stops: new Set(all) },
   ],
   sources: {
     order: "Tokyu official line page (田園都市線の停車駅), retrieved 2026-12-20",
@@ -115,7 +134,7 @@ export interface Run {
   stopsAtTo: boolean;
   /** Stops made after boarding, counting the destination. */
   stops: number;
-  nextStop: { id: string; ja: string; en: string };
+  nextStop: Line["stations"][number];
   /** Sample running time in minutes (until a real timetable feed is wired). */
   minutes: number;
 }

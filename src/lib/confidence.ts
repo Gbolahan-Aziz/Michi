@@ -60,7 +60,6 @@ export function saveSignals(s: Signals): void {
 // --- React binding ---------------------------------------------------------
 // One shared store so the simulator and every screen agree on confidence.
 
-
 let current: Signals = loadSignals();
 const listeners = new Set<() => void>();
 

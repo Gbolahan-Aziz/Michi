@@ -3,6 +3,8 @@ import { cloneElement, useEffect } from "react";
 import { tripById } from "./lib/journey";
 import { useRoute, type Route } from "./lib/router";
 import { presets, setSignals, useSignals, type Confidence } from "./lib/confidence";
+import { setSetting, useSettings } from "./lib/settings";
+import { unlockAudio } from "./lib/alerts";
 import { stationGuide } from "./data/stations";
 import { Home } from "./screens/Home";
 import { Plan } from "./screens/Plan";
@@ -56,21 +58,36 @@ function render(route: Route) {
 
 function Simulator() {
   const { confidence } = useSignals();
+  const { auto, locked } = useSettings();
   const label: Record<Confidence, string> = { high: "Strong", low: "Weak", lost: "Lost" };
   return (
-    <div className="sim" role="group" aria-label="Signal simulator (prototype)">
+    <div className="sim" role="group" aria-label="Sensor simulator (prototype)">
       <span>Signal</span>
       {(Object.keys(label) as Confidence[]).map((c) => (
         <button key={c} aria-pressed={confidence === c} onClick={() => setSignals(presets[c])}>
           {label[c]}
         </button>
       ))}
+      <i aria-hidden="true" />
+      <button aria-pressed={auto} onClick={() => setSetting("auto", !auto)} title="Steps move on by themselves, as sensors would">
+        Auto
+      </button>
+      <button aria-pressed={locked} onClick={() => setSetting("locked", !locked)} title="Show alerts as on a locked phone">
+        Lock
+      </button>
     </div>
   );
 }
 
 export default function App() {
   const [route, hash] = useRoute();
+  const { largeText } = useSettings();
+
+  // Sound is only allowed after a tap: unlock it on the first one.
+  useEffect(() => {
+    window.addEventListener("pointerdown", unlockAudio, { once: true });
+    return () => window.removeEventListener("pointerdown", unlockAudio);
+  }, []);
 
   // Move focus to the new screen so screen readers announce it.
   useEffect(() => {
@@ -79,7 +96,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={`app${SHOW_SIMULATOR ? " with-sim" : ""}`}>
+      <div className={`app${SHOW_SIMULATOR ? " with-sim" : ""}${largeText ? " large" : ""}`}>
         {/* Screens are absolutely positioned, so old and new cross-fade in place. */}
         <AnimatePresence initial={false}>{cloneElement(render(route), { key: hash })}</AnimatePresence>
         {SHOW_SIMULATOR && <Simulator />}

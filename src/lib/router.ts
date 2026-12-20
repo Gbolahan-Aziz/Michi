@@ -64,6 +64,10 @@ export function navigate(r: Route): void {
   window.location.hash = href(r);
 }
 
+export function navigateTo(h: string): void {
+  window.location.hash = h.startsWith("#") ? h.slice(1) : h;
+}
+
 export function useRoute(): [Route, string] {
   const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {

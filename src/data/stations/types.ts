@@ -1,3 +1,4 @@
+import type { IconName } from "../../components/icons";
 /**
  * Station guide data model. See shibuya.ts for the rules (never guess).
  */
@@ -54,7 +55,7 @@ export interface PlatformFeature {
 export interface Route {
   /** Short label for the destination picker. */
   label: string;
-  emoji: string;
+  icon: IconName;
   /** Ask-staff phrase for this destination (shown on unverified steps). */
   ask: { ja: string; en: string };
   id: string;

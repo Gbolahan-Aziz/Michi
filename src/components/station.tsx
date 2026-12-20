@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { GuideStep, Route, StationGuide, UnmappedStation } from "../data/stations";
 import { Phrase, SignChip } from "./ui";
+import { Icon } from "./icons";
 
 // ---------------------------------------------------------------------------
 // Pictograms. Big, simple, colour-coded: they carry the instruction, the words
@@ -68,44 +69,44 @@ export function FocusStep({ step, route, mapUrl }: { step: GuideStep; route: Rou
   const unsure = step.verification === "unverified";
   return (
     <div className="card focus">
-      <div className="row" style={{ gap: 16 }}>
+      <div className="row focus-head">
         <Pictogram kind={unsure ? "ask" : step.icon} />
-        <div style={{ minWidth: 0 }}>
+        <div className="shrink">
           <div className="big">{step.short}</div>
-          <div className="row" style={{ gap: 6, marginTop: 6, flexWrap: "wrap" }}>
+          <div className="chips">
             <span className="chip muted">{step.floor}</span>
             {unsure ? (
               <span className="chip warn">Not checked</span>
             ) : (
               <span className="chip ok" title="From the official station map">
-                ✓
+                <Icon name="check" size={14} /> Map
               </span>
             )}
           </div>
         </div>
       </div>
       {step.sign && (
-        <div style={{ marginTop: 14 }}>
+        <div className="space-t">
           <SignChip ja={step.sign.ja} en={step.sign.en} big />
         </div>
       )}
       {unsure ? (
         ask ? (
-          <div className="stack" style={{ marginTop: 12 }}>
+          <div className="stack space-t">
             <Phrase ja={route.ask.ja} en={route.ask.en} />
             <a className="link" href={mapUrl} target="_blank" rel="noopener noreferrer">
-              Official map ↗
+              Official map <Icon name="external" size={14} />
             </a>
           </div>
         ) : (
-          <button className="cta ghost small" style={{ marginTop: 12, background: "var(--warn-soft)" }} onClick={() => setAsk(true)}>
-            🙋 Ask staff
+          <button className="cta ghost small askbtn" onClick={() => setAsk(true)}>
+            <Icon name="staff" /> Ask staff
           </button>
         )
       ) : (
         <>
           <button className="more" onClick={() => setMore((m) => !m)} aria-expanded={more}>
-            {more ? "Less" : "More"} ⓘ
+            <Icon name="info" size={16} /> {more ? "Less" : "More"}
           </button>
           {more && (
             <div className="note">
@@ -121,7 +122,7 @@ export function FocusStep({ step, route, mapUrl }: { step: GuideStep; route: Rou
 
 export function StepDots({ n, at }: { n: number; at: number }) {
   return (
-    <div className="progress" style={{ justifyContent: "center" }} aria-label={`Step ${at + 1} of ${n}`}>
+    <div className="progress center" role="img" aria-label={`Step ${at + 1} of ${n}`}>
       {Array.from({ length: n }, (_, i) => (
         <i key={i} className={i < at ? "done" : i === at ? "now" : ""} />
       ))}
@@ -134,7 +135,7 @@ export function RoutePicker({ guide, value, onChange }: { guide: StationGuide; v
     <div className="picker" role="group" aria-label="Where to in the station?">
       {guide.routes.map((r) => (
         <button key={r.id} aria-pressed={r.id === value} onClick={() => onChange(r.id)}>
-          {r.emoji} {r.label}
+          <Icon name={r.icon} size={16} /> {r.label}
         </button>
       ))}
     </div>
@@ -148,13 +149,13 @@ export function NotMapped({ station, askJa, askEn }: { station: UnmappedStation;
     <div className="stack">
       <Phrase ja={askJa} en={askEn} />
       <a className="link" href={station.officialMapIndex} target="_blank" rel="noopener noreferrer">
-        Official map ↗
+        Official map <Icon name="external" size={14} />
       </a>
     </div>
   ) : (
-    <button className="card row" style={{ border: 0, textAlign: "left", width: "100%", font: "inherit", color: "inherit" }} onClick={() => setAsk(true)}>
+    <button className="card row notmapped" onClick={() => setAsk(true)}>
       <Pictogram kind="ask" size={44} />
-      <div style={{ flex: 1, fontWeight: 800 }}>No station map yet</div>
+      <div className="t">No station map yet</div>
       <span className="chip warn">Ask staff ›</span>
     </button>
   );
